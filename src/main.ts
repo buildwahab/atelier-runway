@@ -84,7 +84,7 @@ async function open(){
   createShoes(studio.actor,figure)
   studio.resize(innerWidth,innerHeight,options.quality)
   const params=new URLSearchParams(location.search)
-  const initial=params.has('denim')?2:params.has('wool')?1:0
+  const initial=params.has('opaline')?4:params.has('nocturne')?3:params.has('denim')?2:params.has('wool')?1:0
   performance.mark('atelier-model')
   const wardrobe=new Wardrobe(studio,figure,fit,initial)
   wardrobe.reduced=options.reduced

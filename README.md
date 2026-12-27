@@ -1,14 +1,21 @@
-# ATELIER II · Runway
+# ATELIER III · Catwalk
 
-One gust passes through three silhouettes. A silk train lifts from the plinth, the pleats of a wool skirt open and the cuffs of a pair of jeans move independently. Set the wind, turn the model or lift a fold yourself.
+Five original garment patterns on a live digital model. Cue the catwalk, watch alternating foot support and arm counterbalance, then inspect the folds while the simulated wind moves each outfit. Nocturne is an asymmetric teal satin midi; Opaline is a textured champagne evening gown. The original silk, wool and denim looks are retained.
 
-[Watch the 1080p film](media/ATELIER-V2-1080p.mp4) · [See the measured pulls](docs/motion.html) · [Review the tests](docs/VALIDATION.md) · [Trace the assets](docs/PROVENANCE.md) · [Review the dependencies](docs/DEPENDENCIES.md)
+[Watch the archived V2 film](media/ATELIER-V2-1080p.mp4) · [See the measured pulls](docs/motion.html) · [Review the tests](docs/VALIDATION.md) · [Trace the assets](docs/PROVENANCE.md) · [Review the dependencies](docs/DEPENDENCIES.md)
 
 ![Maëlle wearing Sillage on the window-lit stage](docs/views/runway.webp)
 
+## New in III
+
+- Select one of five patterns with the swatches or keys 1–5. **Catwalk** triggers a short articulated entrance and asymmetric hand pose. A shared invertible deformation maps body, garment attachment points, collision proxies, shadows and particles; it is a procedural pose field, not a motion-capture recording or anatomically calibrated skeletal rig.
+- Every skirt/loose garment panel uses the existing world-space XPBD solver. The two new evening patterns have independently settled cages, density, compliance and wind response. The original three-way comparative study is retained unchanged in scope.
+- Lighter warm skin shading, preserved original CC0 human foundation and attribution. No downloaded outfits or generated video assets.
+- The original V2 source is preserved on `atelier-ii`; its original video remains available. V2 capture and validation documentation below refers to that release, not the new catwalk.
+
 ## Open the collection
 
-Extract the entire **ATELIER-V2** folder. With Node.js 22.12 or newer installed, run the following from that folder.
+Extract the entire project folder. With Node.js 22.12 or newer installed, run the following from that folder.
 
 ```sh
 node tools/serve.mjs

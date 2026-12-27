@@ -2,7 +2,7 @@
 // none while hidden, paused or above the thermal limit. No renderer or timer
 // runs here. Work is bounded to the four exposed shells in the comparison.
 import {Body,type Sections} from './body'
-import {applyFit,cuts} from './collection'
+import {applyFit,originalCuts} from './collection'
 import type {Look} from './couture'
 import {Response} from './response'
 import {Runway} from './runway'
@@ -19,7 +19,7 @@ let meters:Response[]=[]
 port.onmessage=({data})=>{
   if(data.init){
     const body=new Body(data.init.sections)
-    looks=cuts.map(cut=>cut(body))
+    looks=originalCuts.map(cut=>cut(body))
     applyFit(looks,data.init.fit)
     meters=looks.map(l=>new Response(l))
   }else if(data.reset){

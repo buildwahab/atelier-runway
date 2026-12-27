@@ -148,7 +148,7 @@ void main(){
 export class Motes {
   private geometry=new InstancedBufferGeometry()
   private shader=new ShaderMaterial({
-    uniforms:{uTravel:live.uTravel,uMove:live.uMove,uBlink:live.uBlink,uTurn:live.uTurn,uSize:{value:1}},
+    uniforms:{uTravel:live.uTravel,uMove:live.uMove,uBlink:live.uBlink,uTurn:live.uTurn,uFeet:live.uFeet,uWalk:live.uWalk,uSize:{value:1}},
     vertexShader:vertex,fragmentShader:fragment,transparent:true,depthWrite:false
   })
   object=new Mesh(this.geometry,this.shader)

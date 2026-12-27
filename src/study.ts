@@ -49,7 +49,7 @@ export class Study {
       group.append(card)
       this.cards.push(card)
     }
-    this.cloths=w.looks.flatMap(look=>look.cloths.filter(c=>!c.options.fitted))
+    this.cloths=w.looks.slice(0,3).flatMap(look=>look.cloths.filter(c=>!c.options.fitted))
     this.range.oninput=()=>this.scrub(+this.range.value)
     this.replay.onclick=()=>this.start(.12)
     this.peak.onclick=()=>this.scrub(this.points[0])
@@ -68,6 +68,7 @@ export class Study {
   }
   open(){
     if(this.w.changing||this.active)return
+    this.w.stopWalk()
     this.wasFocused=document.activeElement as HTMLElement
     this.w.controls.cancel()
     this.w.controls.brushActive=false
@@ -134,13 +135,13 @@ export class Study {
     this.replay.lastChild!.textContent=busy?'Measuring…':'Replay gust'
   }
   private capture(cpuMs=0){
-    const travel=this.w.responses.map(g=>g.read())
+    const travel=this.w.responses.slice(0,3).map(g=>g.read())
     this.commit({nodes:this.cloths.map(c=>c.current.slice()),travel,
       metresPerSecond:this.clock.wind.speed,ticks:this.clock.ticks,cpuMs})
   }
   private commit(sample:Sample){
     const index=this.measures.length
-    this.w.responses.forEach((g,i)=>{
+    this.w.responses.slice(0,3).forEach((g,i)=>{
       const mm=sample.travel[i]
       g.peak=Math.max(g.peak,mm)
       g.shift=mm
@@ -204,7 +205,7 @@ export class Study {
         // needs its hem. The second supplies the complete visible surface.
         const rimOnly=this.delay+1e-9>=2/frequency&&this.measures.length<frames
         const start=performance.now()
-        this.clock.update(1/frequency,this.w.looks,rimOnly)
+        this.clock.update(1/frequency,this.w.looks.slice(0,3),rimOnly)
         this.delay-=1/frequency
         this.capture(performance.now()-start)
       }

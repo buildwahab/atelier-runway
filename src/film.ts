@@ -41,7 +41,7 @@ export class Film {
     const full=compact?Math.max(2.36,1.37*s.height/s.width):2.22
     const width=wool?1.06:denim?.91:1.82
     const detail=compact?1.12:Math.min(1.49,Math.max(wool?.767:denim?.85:1,width*s.height/s.width))
-    const hem=wool?.795:denim?.32:.258
+    const hem=wool?.795:denim?.32:w.current===3?.49:.258
     const bodice=compact?1.394:1.477
     // Time, azimuth, field height, target height, pitch, lateral frame shift,
     // and depth of the point of interest. Keep the horizon low on the train.
@@ -63,7 +63,7 @@ export class Film {
   play(){
     const w=this.w,s=this.studio
     if(w.changing||this.active)return
-    w.controls.cancel()
+    w.stopWalk();w.controls.cancel()
     w.controls.brushActive=false
     const {turn,wind}=w.runway
     this.lastWind=wind.setpoint

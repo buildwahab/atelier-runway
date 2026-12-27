@@ -20,7 +20,9 @@ const looks=[
     name:'Rivet',cut:'Sculpted denim set',cloth:'Cotton denim',colour:'Indigo',weight:409,
     story:'A boned bustier meets a high waistband. Copper stitching traces the seams down two separate kick flares, each cut to break over the boot.',
     touch:'Lift one trouser hem. The dense twill holds a crease while the other leg stays still.'
-  }
+  },
+  {name:'Nocturne',cut:'Asymmetric satin midi',cloth:'Bias satin',colour:'Deep teal',weight:108,story:'A sculpted neckline and diagonal petal hem catch the light as the soft satin moves.',touch:'Sweep the petal hem, then watch the fabric settle.'},
+  {name:'Opaline',cut:'Fluted evening gown',cloth:'Textured brocade',colour:'Champagne',weight:182,story:'A sculpted corset, narrow metallic waist binding and a structured fluted skirt.',touch:'Lift a fold and test its heavier, slower return in the wind.'}
 ]
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const list=(selector:string)=>Array.from(document.querySelectorAll<HTMLButtonElement>(selector))
@@ -133,6 +135,7 @@ export function connect(studio:Studio,w:Wardrobe,options:Preferences,salon:Salon
       '<p>Choose a fabric swatch to change the look. Each piece assembles around the model, from the neckline to the hem.</p>'+
       facts([
         [icon('breeze')+'Runway','Set a steady wind or send a 2.4-second gust. Tap the arrow beside Wind to reverse the flow.'],
+        ['Catwalk','Walk toward the camera, strike a pose and return to the studio stance.'],
         [icon('orbit')+'Turn','Choose Turn or either chevron. Choose Front to face forward again.'],
         [icon('compare')+'Compare','In Runway, choose Compare fabrics to try the same gust on all three hems. Scrub after the gust to inspect a frame.'],
         [icon('orbit')+'Rotate','Drag the space around the model.'+(touch?'':' Hold Alt to rotate from anywhere.')],
@@ -140,7 +143,7 @@ export function connect(studio:Studio,w:Wardrobe,options:Preferences,salon:Salon
         [icon('hand')+'Fabric','Choose Drape and pull the hem. The waist and shoulders are anchored.'+(touch?'':' Brush across a fold for a lighter touch.')],
         [icon('camera')+'Save','Save a still of the current view without the controls.']
       ],'guide')+
-      (touch?'<small>Tap Full look to return to the collection.</small>':'<small>Use 1–3 or the arrow keys to switch looks. Shift with ← or → rotates. Press + or − to zoom, R to reset and Esc to close.</small>'))
+      (touch?'<small>Tap Full look to return to the collection.</small>':'<small>Use 1–5 or the arrow keys to switch looks. Shift with ← or → rotates. Press + or − to zoom, R to reset and Esc to close.</small>'))
     action('Return to full look',()=>controls.home())
   }
   el('preferences').onclick=()=>{
@@ -222,7 +225,7 @@ export function connect(studio:Studio,w:Wardrobe,options:Preferences,salon:Salon
     if(key==='+'||key==='=')controls.zoomIn(-1)
     if(key==='-'||key==='_')controls.zoomIn(1)
     if(e.repeat)return
-    if(/^[1-3]$/.test(key))choose(+key-1)
+    if(/^[1-5]$/.test(key))choose(+key-1)
     if(key==='g')el('guide').click()
     if(key==='d')controls.select('hem')
     if(key==='r'||key==='escape')controls.home()

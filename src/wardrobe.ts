@@ -24,6 +24,8 @@ export class Wardrobe{
   reduced=false
   elapsed=0
   private revealing=false
+  private catwalk=false
+  get walking(){return this.catwalk}
   onChange: (index:number)=>void=()=>{}
   onFinish: (index:number)=>void=()=>{}
   onProgress: (amount:number)=>void=()=>{}
@@ -60,7 +62,7 @@ export class Wardrobe{
     this.controls.brushActive=false
     this.revealing=true
     this.elapsed=this.duration*.39
-    const source=(this.current+2)%3
+    const source=(this.current+this.looks.length-1)%this.looks.length
     this.controls.introduce()
     this.motes.begin(this.samples[this.current],this.samples[this.current])
     live.uTravel.value.set(source+1,this.current+1,.39)
@@ -68,8 +70,24 @@ export class Wardrobe{
   }
   get selected(){return this.queued??this.next}
   get look(){return this.looks[this.current]}
+  walk(){
+    if(this.changing||this.catwalk||this.reduced)return false
+    this.controls.cancel();this.controls.home(true);this.controls.brushActive=false
+    this.runway.turn.startWalk()
+    for(const c of this.look.cloths)c.restore()
+    this.runway.update(0,[this.look])
+    this.catwalk=true
+    return true
+  }
+  stopWalk(){
+    if(!this.catwalk)return
+    this.catwalk=false;this.runway.turn.stopWalk();this.controls.brushActive=true
+    for(const c of this.look.cloths)c.restore()
+    this.runway.update(0,[this.look]);live.uTurn.value.copy(this.runway.turn.angles);live.uFeet.value.set(0,0,0,0);live.uWalk.value.set(0,0,0,0)
+  }
   select(index:number){
-    index=(index%3+3)%3
+    this.stopWalk()
+    index=(index%this.looks.length+this.looks.length)%this.looks.length
     if(this.changing){this.queued=this.next===index?undefined:index;return}
     if(index===this.current)return
     this.next=index
@@ -117,6 +135,8 @@ export class Wardrobe{
     }else{
       this.runway.update(dt,[this.look])
       live.uTurn.value.copy(this.runway.turn.angles)
+      live.uFeet.value.copy(this.runway.turn.gait.feet);live.uWalk.value.copy(this.runway.turn.gait.body)
+      if(this.catwalk&&!this.runway.turn.gait.active){this.catwalk=false;this.controls.brushActive=true}
       this.responses[this.current].read()
     }
   }

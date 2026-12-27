@@ -319,3 +319,8 @@ body.closeup footer{justify-content:flex-end}
   #notes{width:29px}
   #rail{gap:10.5px}
 }
+
+/* A five-look collection stays within the available height. */
+@media (min-aspect-ratio: 1/1){#rail{gap:clamp(8px,1.7dvh,18px)}#rail i{width:min(var(--swatch),9dvh)}}
+@media (max-aspect-ratio: 1/1){#rail{gap:6px}#rail i{width:min(var(--swatch),7.4vw)}}
+#catwalk{font-weight:650;white-space:nowrap}

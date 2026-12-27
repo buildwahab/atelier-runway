@@ -21,7 +21,7 @@ function cyclorama(){
     uniform vec2 uSize;
     uniform mat4 uInv;
     uniform float uTrain;
-    uniform vec4 uTurn;
+    uniform vec4 uTurn,uFeet,uWalk;
     uniform sampler2D uContact;
     void main(){
       vec2 uv=st;
@@ -49,9 +49,9 @@ function cyclorama(){
             d=mat2(-.7374,.6755,-.6755,-.7374)*d;
           }
           float a=uTurn.x;
-          vec2 local=mat2(cos(a),sin(a),-sin(a),cos(a))*(p.xz-vec2(0.,.026))+vec2(0.,.026);
-          vec2 l=(local-vec2(-.079,.047))/vec2(.049,.141);
-          vec2 r=(local-vec2(.082,.129))/vec2(.049,.15);
+          vec2 local=mat2(cos(a),sin(a),-sin(a),cos(a))*(p.xz-vec2(0.,.026+uWalk.x))+vec2(0.,.026);
+          vec2 l=(local-vec2(-.079,.047+uFeet.x))/vec2(.049,.141);
+          vec2 r=(local-vec2(.082,.129+uFeet.y))/vec2(.049,.15);
           vec2 feet=p.xz/2.+.5;
           vec3 density=vec3(0);
           vec2 e=vec2(.011,.005);
@@ -63,7 +63,7 @@ function cyclorama(){
             e=mat2(.5,.866,-.866,.5)*e;
           }
           float under=dot(density,vec3(.31,.235,.125))/6.;
-          float heels=.21*(exp(-dot(l,l))+exp(-dot(r,r)));
+          float heels=.21*(exp(-dot(l,l))*exp(-uFeet.z*20.)+exp(-dot(r,r))*exp(-uFeet.w*20.));
           vec2 u=(local-vec2(-.02,-.035))/vec2(.39,.275);
           float gown=.093*exp(-dot(u,u))*uTrain;
           vec2 v=(p.xz-vec2(.064,-.067))/vec2(.66,.265);
@@ -90,7 +90,7 @@ export class Studio {
   private cropped:Mesh[]=[]
   actor=new Group()
   cove=cyclorama()
-  lamp=new OrthographicCamera(-1.14,1.14,1.14,-1.14,1,6)
+  lamp=new OrthographicCamera(-1.42,1.42,1.42,-1.42,1,6)
   depthMat=shadowMaterial()
   floorCam=new OrthographicCamera(-1,1,1,-1,.05,1.05)
   floorMat=shadowMaterial()

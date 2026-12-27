@@ -8,6 +8,8 @@ export const live={
   uTravel:{value:new Vector3()},
   uMove:{value:new Vector3()}, // breathing, body shift, head turn
   uTurn:{value:new Vector4()}, // turntable angle, hip, shoulders, gaze
+  uFeet:{value:new Vector4(0,0,0,0)}, // separate heel/foot positions
+  uWalk:{value:new Vector4(0,0,0,0)}, // world travel, arm counterbalance, pose, sway
   uSalon:{value:0},
   uBlink:{value:0},
   uGaze:{value:new Vector3()},
@@ -38,6 +40,7 @@ export function idle(clock:number,amount:number) {
 export const poseGLSL=`
 uniform vec3 uMove;
 uniform vec4 uTurn;
+uniform vec4 uFeet,uWalk;
 uniform float uBlink;
 mat2 spin(float a) {float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 vec2 easeSlope(float lo,float hi,float h){
@@ -59,6 +62,13 @@ void turnPose(inout vec3 p,inout vec3 n){
   n.y-=dot(n.xz,a.y*vec2(q.y,-q.x)+side.y*right);
   n=normalize(n);
 }
+vec3 gaitWarp(vec3 p){
+  float q=smoothstep(-.042,.042,p.x);
+  float arm=smoothstep(.128,.238,abs(p.x))*smoothstep(.70,.81,p.y)*(1.-smoothstep(1.19,1.46,p.y));
+  float posed=smoothstep(.12,.205,p.x)*smoothstep(.69,.78,p.y)*(1.-smoothstep(1.38,1.50,p.y))*uWalk.z;
+  float hx=posed*(.091*exp(-pow((p.y-1.13)/.143,2.))-.025*exp(-pow((p.y-.83)/.12,2.)));
+  return vec3(p.x+uWalk.w*smoothstep(.24,1.03,p.y)+hx,p.y+mix(uFeet.z,uFeet.w,q)*(1.-smoothstep(.15,.83,p.y))+.112*posed*(1.-smoothstep(.88,1.35,p.y)),p.z+mix(uFeet.x,uFeet.y,q)*(1.-smoothstep(.14,.91,p.y))+arm*((1.-2.*q)*uWalk.y+uWalk.z*(.055+.125*q)));
+}
 void pose(inout vec3 p,inout vec3 n){
   float rib=smoothstep(1.085,1.34,p.y)*(1.-smoothstep(1.36,1.55,p.y));
   float neck=smoothstep(1.499,1.593,p.y);
@@ -75,7 +85,16 @@ void pose(inout vec3 p,inout vec3 n){
   p.z+=(p.z-.03)*.016*rib*uMove.x;
   p.x+=.0045*upper*uMove.y+.0015*uMove.x*rib*p.x;
   p.y+=.0029*upper*uMove.x;
+  if(any(notEqual(uFeet,vec4(0.)))||any(notEqual(uWalk,vec4(0.)))){
+    vec3 w=gaitWarp(p);
+    vec3 a=(gaitWarp(p+vec3(.001,0.,0.))-w)*1000.;
+    vec3 b=(gaitWarp(p+vec3(0.,.001,0.))-w)*1000.;
+    vec3 c=(gaitWarp(p+vec3(0.,0.,.001))-w)*1000.;
+    n=normalize(cross(b,c)*n.x+cross(c,a)*n.y+cross(a,b)*n.z);
+    p=w;
+  }
   if(any(notEqual(uTurn,vec4(0.))))turnPose(p,n);
+  p.z+=uWalk.x;
 }
 `
 
@@ -215,7 +234,7 @@ export function material(code:string, options:Options={}) {
 export function shadowMaterial(){
   const m=new ShaderMaterial({vertexShader,fragmentShader:shadowFragment(),side:DoubleSide,colorWrite:false})
   Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1]})
-  m.uniforms={uMove:live.uMove,uBlink:live.uBlink,uTravel:live.uTravel,uTurn:live.uTurn}
+  m.uniforms={uMove:live.uMove,uBlink:live.uBlink,uTravel:live.uTravel,uTurn:live.uTurn,uFeet:live.uFeet,uWalk:live.uWalk}
   return m
 }
 export const gold=()=>material(baseStart+`
@@ -256,7 +275,7 @@ uniform sampler2D albedo;
     float green=1.-smoothstep(1.11,1.72,albedoColor.r/(.003+albedoColor.g));
     albedoColor=mix(albedoColor,albedoColor.r*vec3(1.36,.687,.586),green*face*.94);
     albedoColor+=socket*vec3(.128,.053,.041);
-    vec3 skinColor=pow(albedoColor,vec3(1.04))*vec3(.641,.638,.682);
+    vec3 skinColor=pow(albedoColor,vec3(1.04))*vec3(.94,.927,.96);
     skinColor*=mix(vec3(1.),vec3(1.074,.86,.854),blusher);
     skinColor*=mix(vec3(1.),vec3(.92,.657,.665),shadow);
     skinColor*=mix(vec3(1.),vec3(1.12,.74,.843),lip);

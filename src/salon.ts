@@ -32,6 +32,7 @@ export class Salon {
     this.startFilm=params.has('cinema')&&!w.reduced
     if(w.reduced)this.value=0
     this.room(first,true)
+    button('catwalk').onclick=()=>{if(w.walking)w.stopWalk();else w.walk()}
     button('runway-tab').onclick=()=>this.room(true)
     button('studio-tab').onclick=()=>this.room(false)
     this.range.oninput=()=>{
@@ -41,7 +42,7 @@ export class Salon {
     this.gust.onclick=()=>{if(!w.changing)wind.gust()}
     button('reverse').onclick=()=>wind.direct(wind.heading+Math.PI)
     this.turns.forEach(b=>b.onclick=()=>{
-      if(w.changing)return
+      if(w.changing||w.walking)return
       const target=+b.dataset.turn!
       turn.to(!target&&!turn.destination?1:target)
       this.mark()
@@ -91,6 +92,7 @@ export class Salon {
   }
   motion(reduced:boolean){
     if(reduced){
+      this.w.stopWalk()
       this.value=0
       this.wind()
       this.w.runway.wind.stop()
@@ -99,6 +101,7 @@ export class Salon {
     }
   }
   private room(on:boolean,first=false){
+    if(!on)this.w.stopWalk()
     this.active=on
     document.body.classList.toggle('runway',on)
     toggle(button('runway-tab'),on)
@@ -130,6 +133,8 @@ export class Salon {
     const x=wind.x*Math.cos(yaw)-wind.z*Math.sin(yaw)
     const z=wind.x*Math.sin(yaw)+wind.z*Math.cos(yaw)
     this.direction.style.transform='rotate('+Math.atan2(.59*z,x)+'rad)'
+    button('catwalk').textContent=this.w.walking?'Stop walk':'Catwalk'
+    button('catwalk').disabled=this.w.changing||this.w.reduced||!this.active
     const blocked=this.w.changing
     if(blocked!==this.blocked){
       this.blocked=blocked
