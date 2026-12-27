@@ -72,8 +72,8 @@ vec3 hullAt(float x,float row){
   float a=floor(x),b=floor(row),u=fract(x),v=fract(row);
   return mix(mix(hullSample(a,b),hullSample(a+1.,b),u),mix(hullSample(a,b+1.),hullSample(a+1.,b+1.),u),v);
 }
-float protectCloth(inout vec3 p,float group){
-  if(uGuard<.001||group<.5||p.y<.002||p.y>1.15)return 0.;
+float protectCloth(inout vec3 p,float group,float seamWeight){
+  if(uGuard<.001||group<.5||seamWeight<.0001||p.y<.002||p.y>1.15)return 0.;
   float level=clamp((p.y-.002)/1.148,0.,.99999);
   float row=(group-1.)*64.+level*63.;
   vec2 center=hullAt(0.,row).yz;
@@ -82,11 +82,11 @@ float protectCloth(inout vec3 p,float group){
   float bound=hullAt(angle*40.,row).x;
   if(bound>.001&&radius>.0001){
     float margin=.009;
-    float weight=group>1.5?1.-smoothstep(.88,1.04,p.y):1.;
+    float weight=seamWeight*(group>1.5?1.-smoothstep(.88,1.04,p.y):1.-smoothstep(.96,1.15,p.y));
     float push=max(0.,bound+margin-radius)*weight*uGuard;p.xz+=d/radius*push;return push;
   }return 0.;
 }
-float pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights,float clothGuard){
+float pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights,float clothGuard,float seamWeight){
   float rib=smoothstep(1.085,1.34,p.y)*(1.-smoothstep(1.36,1.55,p.y));
   float neck=smoothstep(1.499,1.593,p.y);
   float upper=smoothstep(.86,1.55,p.y);
@@ -108,16 +108,16 @@ float pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights,float clothGuard){
     if(total>.01){m=(uRig[int(ids.x)]*weights.x+uRig[int(ids.y)]*weights.y+uRig[int(ids.z)]*weights.z+uRig[int(ids.w)]*weights.w)/total;}else m=spatialRig(p);
     p=(m*vec4(p,1.)).xyz;n=normalize(mat3(m)*n);
   }
-  float guardPush=protectCloth(p,clothGuard);
+  float guardPush=protectCloth(p,clothGuard,seamWeight);
   if(any(notEqual(uTurn,vec4(0.))))turnPose(p,n);
   p.z+=uWalk.x;
   return guardPush;
 }
-void pose(inout vec3 p,inout vec3 n){pose(p,n,vec4(0.),vec4(0.),0.);}
+void pose(inout vec3 p,inout vec3 n){pose(p,n,vec4(0.),vec4(0.),0.,0.);}
 
 attribute vec3 blinkDelta;
 attribute vec4 jointIds,jointWeights;
-attribute float clothGuard;
+attribute float clothGuard,guardWeight;
 attribute float piece;
 varying float vPiece;
 varying float vGuard;
@@ -135,7 +135,7 @@ void main(){
   vRest=(modelMatrix*vec4(position,1.)).xyz;
   vec3 p=(modelMatrix*vec4(position+blinkDelta*uBlink,1.)).xyz;
   vec3 n=normalize(mat3(modelMatrix)*normal);
-  vGuard=pose(p,n,jointIds,jointWeights,clothGuard);
+  vGuard=pose(p,n,jointIds,jointWeights,clothGuard,guardWeight);
   vP=p;vN=n;
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`,fragmentShader:`
@@ -252,7 +252,7 @@ varying vec3 vP, vN, vData, vRest;
 varying float vGuard;
 uniform vec3 uColor;
 uniform float uBlink;
-`+e,uniforms:{...am,uColor:{value:new ir(t.color??`#ffffff`)},...t.uniforms},defines:t.human?{HUMAN:1}:{},side:t.oneSide?0:2});return Object.assign(n.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0]}),n}let lm=()=>cm(om+`
+`+e,uniforms:{...am,uColor:{value:new ir(t.color??`#ffffff`)},...t.uniforms},defines:t.human?{HUMAN:1}:{},side:t.oneSide?0:2});return Object.assign(n.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0],guardWeight:[0]}),n}let lm=()=>cm(om+`
   color=uColor*(.09*studio(n,viewDir,sh,ao,.03)+(.86+fres*.4)*boxes(refl,.13))*ao;
   color+=.36*spec(n,viewDir,uKey,90.)*sh;
 `+sm,{color:`#e2ab60`});var um=class{body;group=new dn;panels=[];cloths=[];constructor(e){this.body=e}panel(e,t,n,r,i,a={}){let o=new tp;o.grid(n,r,(e,t)=>{o.add(i(e,t),e,t,a.occlusion?.(e,t)??1)},a.flip??!0);let s=o.geometry(),c=a.closed!==!1;c&&np(s,n,r);let l=ep(this.group,s,t,e);l.frustumCulled=!1;let u={object:l,columns:n,rows:r,cut:i,closed:c,seams:[],rest:new Float32Array(s.attributes.position.array)};return this.panels.push(u),u}roll(e,t,n,r,i=0,a){let o=new tp,s=e.object.geometry.attributes.normal,c=t===`top`||t===`hem`,l=t===`top`||t===`left`?-1:1,{rows:u,columns:d,rest:f}=e,p=[];o.grid(c?d:u,7,(e,t)=>{let r=c?e:+(l===1),m=c?+(l===1):e,h=Math.round(m*u)*(d+1)+Math.round(r*d),g=new G().fromBufferAttribute(s,h),_=new G().fromArray(f,h*3),v=_.clone().sub(new G().fromArray(f,(h-l*(c?d+1:1))*3)).normalize(),y=c?1:d+1,b=h-(e>0?y:0),x=h+(e<1?y:0),S=new G().fromArray(f,x*3).sub(new G().fromArray(f,b*3)).normalize();v.addScaledVector(S,-v.dot(S)).normalize();let C=n*(a?.(e)??1),w=t*3.65-.35;_.addScaledVector(g,C*(Math.cos(w)-.86)+i),_.addScaledVector(v,C*Math.sin(w)),o.add(_,r,m,.96),p.push(r,m)},l===1?c:!c),this.boundDetail(e,o,p,r,`Rolled `+t)}boundDetail(e,t,n,r,i){let a=t.geometry(),o=ep(this.group,a,r,i,!i.startsWith(`Rolled `));o.frustumCulled=!1,e.seams.push({object:o,rest:new Float32Array(a.attributes.position.array),coords:Float32Array.from(n)})}};function dm(e,t,n){return(e.radius(t,n)*4+e.radius(t+.009,n)+e.radius(t-.009,n)+e.radius(t,n-.095)+e.radius(t,n+.095))/8}function eh(e,t,n,r){let i=Math.max(dm(e,t,n),e.radius(t,n)-7e-4)+r;return new G(e.at(t,0)+Math.sin(n)*i,t,e.at(t,1)+Math.cos(n)*i)}let th=`

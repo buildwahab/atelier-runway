@@ -88,8 +88,8 @@ vec3 hullAt(float x,float row){
   float a=floor(x),b=floor(row),u=fract(x),v=fract(row);
   return mix(mix(hullSample(a,b),hullSample(a+1.,b),u),mix(hullSample(a,b+1.),hullSample(a+1.,b+1.),u),v);
 }
-float protectCloth(inout vec3 p,float group){
-  if(uGuard<.001||group<.5||p.y<.002||p.y>1.15)return 0.;
+float protectCloth(inout vec3 p,float group,float seamWeight){
+  if(uGuard<.001||group<.5||seamWeight<.0001||p.y<.002||p.y>1.15)return 0.;
   float level=clamp((p.y-.002)/1.148,0.,.99999);
   float row=(group-1.)*64.+level*63.;
   vec2 center=hullAt(0.,row).yz;
@@ -98,11 +98,11 @@ float protectCloth(inout vec3 p,float group){
   float bound=hullAt(angle*40.,row).x;
   if(bound>.001&&radius>.0001){
     float margin=.009;
-    float weight=group>1.5?1.-smoothstep(.88,1.04,p.y):1.;
+    float weight=seamWeight*(group>1.5?1.-smoothstep(.88,1.04,p.y):1.-smoothstep(.96,1.15,p.y));
     float push=max(0.,bound+margin-radius)*weight*uGuard;p.xz+=d/radius*push;return push;
   }return 0.;
 }
-float pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights,float clothGuard){
+float pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights,float clothGuard,float seamWeight){
   float rib=smoothstep(1.085,1.34,p.y)*(1.-smoothstep(1.36,1.55,p.y));
   float neck=smoothstep(1.499,1.593,p.y);
   float upper=smoothstep(.86,1.55,p.y);
@@ -124,18 +124,18 @@ float pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights,float clothGuard){
     if(total>.01){m=(uRig[int(ids.x)]*weights.x+uRig[int(ids.y)]*weights.y+uRig[int(ids.z)]*weights.z+uRig[int(ids.w)]*weights.w)/total;}else m=spatialRig(p);
     p=(m*vec4(p,1.)).xyz;n=normalize(mat3(m)*n);
   }
-  float guardPush=protectCloth(p,clothGuard);
+  float guardPush=protectCloth(p,clothGuard,seamWeight);
   if(any(notEqual(uTurn,vec4(0.))))turnPose(p,n);
   p.z+=uWalk.x;
   return guardPush;
 }
-void pose(inout vec3 p,inout vec3 n){pose(p,n,vec4(0.),vec4(0.),0.);}
+void pose(inout vec3 p,inout vec3 n){pose(p,n,vec4(0.),vec4(0.),0.,0.);}
 `
 
 const vertexShader=poseGLSL+`
 attribute vec3 blinkDelta;
 attribute vec4 jointIds,jointWeights;
-attribute float clothGuard;
+attribute float clothGuard,guardWeight;
 attribute float piece;
 varying float vPiece;
 varying float vGuard;
@@ -153,7 +153,7 @@ void main(){
   vRest=(modelMatrix*vec4(position,1.)).xyz;
   vec3 p=(modelMatrix*vec4(position+blinkDelta*uBlink,1.)).xyz;
   vec3 n=normalize(mat3(modelMatrix)*normal);
-  vGuard=pose(p,n,jointIds,jointWeights,clothGuard);
+  vGuard=pose(p,n,jointIds,jointWeights,clothGuard,guardWeight);
   vP=p;vN=n;
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`
@@ -267,12 +267,12 @@ export function material(code:string, options:Options={}) {
     uniforms:{...live,uColor:{value:new Color(options.color??'#ffffff')},...options.uniforms},
     defines:options.human?{HUMAN:1}:{},side:options.oneSide?FrontSide:DoubleSide,
   })
-  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0]})
+  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0],guardWeight:[0]})
   return m
 }
 export function shadowMaterial(){
   const m=new ShaderMaterial({vertexShader,fragmentShader:shadowFragment(),side:DoubleSide,colorWrite:false})
-  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0]})
+  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0],guardWeight:[0]})
   m.uniforms={uMove:live.uMove,uBlink:live.uBlink,uTravel:live.uTravel,uTurn:live.uTurn,uFeet:live.uFeet,uWalk:live.uWalk,uRig:live.uRig,uHull:live.uHull,uGuard:live.uGuard}
   return m
 }

@@ -42,7 +42,19 @@ export function markCollisionGuards(looks:Look[]){
     if(cloth.options.fitted)continue
     const id=cloth.options.limb===undefined?1:cloth.options.limb===0?2:cloth.options.limb===1?3:0
     if(!id)continue
-    const objects=[cloth.panel.object,...cloth.panel.seams.map(s=>s.object)]
-    for(const obj of objects)obj.geometry.setAttribute('clothGuard',new BufferAttribute(new Uint8Array(obj.geometry.getAttribute('position').count).fill(id),1))
+    // Guard is continuous across the fitted/free seam, instead of expanding
+    // the first free row independently of its sewn yoke or waistband.
+    const {panel}=cloth
+    const objects=[{object:panel.object,coords:undefined as Float32Array|undefined},...panel.seams]
+    for(const {object:obj,coords} of objects){
+      const n=obj.geometry.getAttribute('position').count
+      const weight=new Float32Array(n)
+      for(let i=0;i<n;i++){
+        const v=coords?coords[2*i+1]:Math.floor(i/(panel.columns+1))/panel.rows
+        weight[i]=id===1?smooth(.025,.18,v):smooth(.018,.23,v)
+      }
+      obj.geometry.setAttribute('clothGuard',new BufferAttribute(new Uint8Array(n).fill(id),1))
+      obj.geometry.setAttribute('guardWeight',new BufferAttribute(weight,1))
+    }
   }
 }
