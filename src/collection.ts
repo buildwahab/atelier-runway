@@ -36,3 +36,13 @@ export function weightSleeves(looks:Look[]){
     }
   }
 }
+
+export function markCollisionGuards(looks:Look[]){
+  for(const look of looks)for(const cloth of look.cloths){
+    if(cloth.options.fitted)continue
+    const id=cloth.options.limb===undefined?1:cloth.options.limb===0?2:cloth.options.limb===1?3:0
+    if(!id)continue
+    const objects=[cloth.panel.object,...cloth.panel.seams.map(s=>s.object)]
+    for(const obj of objects)obj.geometry.setAttribute('clothGuard',new BufferAttribute(new Uint8Array(obj.geometry.getAttribute('position').count).fill(id),1))
+  }
+}

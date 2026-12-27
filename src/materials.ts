@@ -11,6 +11,8 @@ export const live={
   uFeet:{value:new Vector4(0,0,0,0)}, // separate heel/foot positions
   uWalk:{value:new Vector4(0,0,0,0)}, // world travel, arm counterbalance, pose, sway
   uRig:{value:Array.from({length:13},()=>new Matrix4())},
+  uHull:{value:null as Texture|null},
+  uGuard:{value:0},
   uSalon:{value:0},
   uBlink:{value:0},
   uGaze:{value:new Vector3()},
@@ -43,6 +45,8 @@ uniform vec3 uMove;
 uniform vec4 uTurn;
 uniform vec4 uFeet,uWalk;
 uniform mat4 uRig[13];
+uniform sampler2D uHull;
+uniform float uGuard;
 uniform float uBlink;
 mat2 spin(float a) {float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 vec2 easeSlope(float lo,float hi,float h){
@@ -74,7 +78,31 @@ mat4 spatialRig(vec3 p){
   }
   return m;
 }
-void pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights){
+// Collision safety projection from actual weighted body cross-sections.
+// It supplements (does not replace) the moving XPBD cloth solver.
+vec3 hullSample(float x,float y){
+  vec4 s=texture2D(uHull,vec2((mod(x,40.)+.5)/40.,(y+.5)/192.));
+  return vec3((s.r*65280.+s.g*255.)/4095.*.6,s.b-.5,s.a-.5);
+}
+vec3 hullAt(float x,float row){
+  float a=floor(x),b=floor(row),u=fract(x),v=fract(row);
+  return mix(mix(hullSample(a,b),hullSample(a+1.,b),u),mix(hullSample(a,b+1.),hullSample(a+1.,b+1.),u),v);
+}
+float protectCloth(inout vec3 p,float group){
+  if(uGuard<.001||group<.5||p.y<.002||p.y>1.15)return 0.;
+  float level=clamp((p.y-.002)/1.148,0.,.99999);
+  float row=(group-1.)*64.+level*63.;
+  vec2 center=hullAt(0.,row).yz;
+  vec2 d=p.xz-center;
+  float radius=length(d),angle=fract(atan(d.x,d.y)/6.283185307+1.);
+  float bound=hullAt(angle*40.,row).x;
+  if(bound>.001&&radius>.0001){
+    float margin=.009;
+    float weight=group>1.5?1.-smoothstep(.88,1.04,p.y):1.;
+    float push=max(0.,bound+margin-radius)*weight*uGuard;p.xz+=d/radius*push;return push;
+  }return 0.;
+}
+float pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights,float clothGuard){
   float rib=smoothstep(1.085,1.34,p.y)*(1.-smoothstep(1.36,1.55,p.y));
   float neck=smoothstep(1.499,1.593,p.y);
   float upper=smoothstep(.86,1.55,p.y);
@@ -92,21 +120,25 @@ void pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights){
   p.y+=.0029*upper*uMove.x;
   if(any(notEqual(uFeet,vec4(0.)))||any(notEqual(uWalk,vec4(0.)))){
     float total=dot(weights,vec4(1.));
-    mat4 m=spatialRig(p);
-    if(total>.01){m=(uRig[int(ids.x)]*weights.x+uRig[int(ids.y)]*weights.y+uRig[int(ids.z)]*weights.z+uRig[int(ids.w)]*weights.w)/total;}
+    mat4 m;
+    if(total>.01){m=(uRig[int(ids.x)]*weights.x+uRig[int(ids.y)]*weights.y+uRig[int(ids.z)]*weights.z+uRig[int(ids.w)]*weights.w)/total;}else m=spatialRig(p);
     p=(m*vec4(p,1.)).xyz;n=normalize(mat3(m)*n);
   }
+  float guardPush=protectCloth(p,clothGuard);
   if(any(notEqual(uTurn,vec4(0.))))turnPose(p,n);
   p.z+=uWalk.x;
+  return guardPush;
 }
-void pose(inout vec3 p,inout vec3 n){pose(p,n,vec4(0.),vec4(0.));}
+void pose(inout vec3 p,inout vec3 n){pose(p,n,vec4(0.),vec4(0.),0.);}
 `
 
 const vertexShader=poseGLSL+`
 attribute vec3 blinkDelta;
 attribute vec4 jointIds,jointWeights;
+attribute float clothGuard;
 attribute float piece;
 varying float vPiece;
+varying float vGuard;
 attribute vec3 meta;
 attribute vec2 skinInfo;
 varying vec2 vUV;
@@ -121,7 +153,7 @@ void main(){
   vRest=(modelMatrix*vec4(position,1.)).xyz;
   vec3 p=(modelMatrix*vec4(position+blinkDelta*uBlink,1.)).xyz;
   vec3 n=normalize(mat3(modelMatrix)*normal);
-  pose(p,n,jointIds,jointWeights);
+  vGuard=pose(p,n,jointIds,jointWeights,clothGuard);
   vP=p;vN=n;
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`
@@ -207,6 +239,7 @@ vec3 boxes(vec3 r,float rough){
 const header=lightingGLSL+discardGLSL+`
 varying vec2 vUV;
 varying vec3 vP, vN, vData, vRest;
+varying float vGuard;
 uniform vec3 uColor;
 uniform float uBlink;
 `
@@ -214,6 +247,7 @@ export const baseStart=`
 void main(){
   float fringe=unweave(vRest);
   vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.);
+  if(vGuard>.0003){vec3 gn=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(gn,n)<0.)gn=-gn;n=normalize(mix(n,gn,.34*smoothstep(.0003,.012,vGuard)));}
   vec3 viewDir=normalize(cameraPosition-vP);
   vec3 refl=reflect(-viewDir,n);
   float fres=pow(1.-sat(dot(n,viewDir)),3.);
@@ -233,13 +267,13 @@ export function material(code:string, options:Options={}) {
     uniforms:{...live,uColor:{value:new Color(options.color??'#ffffff')},...options.uniforms},
     defines:options.human?{HUMAN:1}:{},side:options.oneSide?FrontSide:DoubleSide,
   })
-  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0]})
+  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0]})
   return m
 }
 export function shadowMaterial(){
   const m=new ShaderMaterial({vertexShader,fragmentShader:shadowFragment(),side:DoubleSide,colorWrite:false})
-  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0]})
-  m.uniforms={uMove:live.uMove,uBlink:live.uBlink,uTravel:live.uTravel,uTurn:live.uTurn,uFeet:live.uFeet,uWalk:live.uWalk,uRig:live.uRig}
+  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0],clothGuard:[0]})
+  m.uniforms={uMove:live.uMove,uBlink:live.uBlink,uTravel:live.uTravel,uTurn:live.uTurn,uFeet:live.uFeet,uWalk:live.uWalk,uRig:live.uRig,uHull:live.uHull,uGuard:live.uGuard}
   return m
 }
 export const gold=()=>material(baseStart+`

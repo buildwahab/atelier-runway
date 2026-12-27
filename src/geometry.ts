@@ -30,6 +30,7 @@ export function mesh(parent:Group,geo:BufferGeometry,material:Material,name:stri
   const count=geo.attributes.position.count
   if(!geo.hasAttribute('jointIds'))geo.setAttribute('jointIds',new Uint8BufferAttribute(new Uint8Array(count*4),4))
   if(!geo.hasAttribute('jointWeights'))geo.setAttribute('jointWeights',new Uint8BufferAttribute(new Uint8Array(count*4),4))
+  if(!geo.hasAttribute('clothGuard'))geo.setAttribute('clothGuard',new Uint8BufferAttribute(new Uint8Array(count),1))
   if(!geo.hasAttribute('piece'))geo.setAttribute('piece',new Uint8BufferAttribute(new Uint8Array(count),1))
   if(!geo.hasAttribute('blinkDelta'))geo.setAttribute('blinkDelta',new Uint8BufferAttribute(new Uint8Array(count*3),3))
   if(!geo.hasAttribute('meta')&&!geo.hasAttribute('skinInfo')){

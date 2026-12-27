@@ -20,7 +20,7 @@ assert.equal(sha(readFileSync(skin.master)),skin.masterSha256,'Check lossless te
 assert.equal(sha(readFileSync(skin.prepared)),skin.preparedSha256,'Check prepared atlas')
 console.log(files.length,'MPFB files verified including',targets.length,'targets and two notices. Skin atlas verified.')
 const inventory='assets/generated.json'
-const product=['maelle.bin','rig.bin','fit.bin','skin.webp','charmeuse.webp','herringbone.webp','indigo.webp','nocturne.webp','opaline.webp','mark.svg']
+const product=['maelle.bin','rig.bin','gait-hull.bin','fit.bin','skin.webp','charmeuse.webp','herringbone.webp','indigo.webp','nocturne.webp','opaline.webp','mark.svg']
 const checks=Object.fromEntries(product.map(file=>['public/'+file,sha(readFileSync('public/'+file))]))
 if(process.argv.includes('--snapshot'))writeFileSync(inventory,JSON.stringify(checks,null,2)+'\n')
 else assert.deepEqual(checks,json(inventory),'Output differs from the reference. Use --snapshot after inspecting intentional edits.')

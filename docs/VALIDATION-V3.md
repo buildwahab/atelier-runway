@@ -16,3 +16,9 @@ V3 retains the original CC0 body source and V2 three-fabric comparison. V3.1 rep
 - Browser review at desktop and mobile viewport, including front and profile poses. The renderer was software WebGL; this is not a real-time hardware performance certification.
 
 The earlier V3 capture was rejected and cancelled; the existing V2 real-time recording is preserved separately.
+
+## Motion collision correction
+
+The first weighted-rig release still allowed visible Nocturne skin penetration in a real mobile walk. The revised collision atlas is constructed from 15,606 actual weighted body/boot surface samples for 667 frames at 90 Hz. An independently sampled 180 Hz pass found zero uncovered distance in all three convex hull groups (combined skirt, right leg, left leg), before an extra 9 mm runtime clearance. The 12-bit encoding rounds outward, adding 0–0.147 mm; centers are unchanged and the temporal delta code is lossless. This is sampled collision proxy coverage, not a claim of continuous exact garment-body triangle collision certification.
+
+The gait now transports the actual rest knee bend plane to the target, uses a lower 39 mm peak swing lift, quintic swing interpolation, and an anchored ankle target. The final kinematics test preserves segment lengths to numerical precision and measures 2.286 mm maximum simulated ankle drift during the tested stance window. The solver remains live, including gust and cursor response. Mobile catwalk temporarily selects the existing lighter render mode and restores the previous setting after walking. The earlier rejected V3 movie is not used.

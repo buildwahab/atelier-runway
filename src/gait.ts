@@ -6,7 +6,7 @@ const V=(p:number[])=>new Vector3(...p)
 function bind(q:Quaternion,old:Vector3,target=old){return new Matrix4().makeRotationFromQuaternion(q).setPosition(target.clone().sub(old.clone().applyQuaternion(q)))}
 const rot=(x:number,z:number)=>new Quaternion().setFromAxisAngle(axisZ,z).multiply(new Quaternion().setFromAxisAngle(axisX,x))
 const dir=(a:Vector3,b:Vector3)=>b.clone().sub(a).normalize()
-export const walkLength=7.4
+export const walkLength=7.4, walkPeriod=1.35, walkTravelTime=3.28
 export class Gait {
   readonly feet=new Vector4(0,0,0,0)
   readonly body=new Vector4(0,0,0,0)
@@ -17,20 +17,21 @@ export class Gait {
   stop(){this.age=walkLength;this.feet.set(0,0,0,0);this.body.set(0,0,0,0);this.bones.forEach(m=>m.identity())}
   advance(dt:number){if(!this.active)return false;this.age=Math.min(walkLength,this.age+dt);this.sample();return true}
   private sample(){
-    const t=this.age,walking=3.85,period=1.24,phase=t/period
-    const amplitude=smooth(0,.35,t)*(1-smooth(3.5,walking,t))
-    const root=(time:number)=>-.69*(1-smooth(0,walking,time))
+    const t=this.age,walking=walkTravelTime,period=walkPeriod,phase=t/period
+    const amplitude=smooth(0,.35,t)*(1-smooth(2.92,walking,t))
+    const root=(time:number)=>-.73*(1-smooth(0,walking,time))
     const step=(offset:number)=>{
       const cycle=Math.floor(phase+offset),p=phase+offset-cycle,start=(cycle-offset)*period
       const anchor=root(start+.30*period),next=root(start+1.30*period)
-      const foot=p<.60?anchor:mix(anchor,next,smooth(.60,1,p))
-      const lift=p<.60?0:.070*Math.sin(Math.PI*(p-.60)/.40)*amplitude
+      const u=clamp((p-.60)/.40),ease=u*u*u*(10-15*u+6*u*u)
+      const foot=p<.60?anchor:mix(anchor,next,ease)
+      const lift=p<.60?0:.039*Math.sin(Math.PI*u)**2*amplitude
       // World-space stance is anchored during support, not a looping slide.
-      return [(foot-root(t))*(1-smooth(3.55,walking,t)),lift]
+      return [(foot-root(t))*(1-smooth(3.02,walking,t)),lift]
     }
     const l=step(0),r=step(.5)
     this.feet.set(l[0],r[0],l[1],r[1])
-    const pose=smooth(3.65,4.65,t)*(1-smooth(6.25,7.38,t))
+    const pose=smooth(3.24,4.42,t)*(1-smooth(6.25,7.38,t))
     this.body.set(root(t),.155*Math.sin(phase*Math.PI*2)*amplitude,pose,.005*Math.cos(phase*Math.PI*2)*amplitude)
     if(!this.active){this.stop();return}
     this.articulate()
@@ -54,10 +55,13 @@ export class Gait {
       const target=ank.clone().add(new Vector3(0,y,z)),v=target.clone().sub(hip)
       const length=clamp(v.length(),Math.abs(A-B)+.001,A+B-.0005);v.normalize();target.copy(hip).addScaledVector(v,length)
       const a=(A*A-B*B+length*length)/(2*length),h=Math.sqrt(Math.max(0,A*A-a*a))
-      const bend=front.clone().addScaledVector(v,-front.dot(v)).normalize()
-      // The rest stance's knee direction is used to anchor the bend plane.
-      const rest=knee.clone().sub(hip);rest.addScaledVector(v,-rest.dot(v))
-      if(rest.length()>.005&&rest.dot(bend)>0)bend.lerp(rest.normalize(),.4).normalize()
+      // Transport the actual bind-pose bend plane to the target direction.
+      // At zero displacement the solved knee exactly matches its rest knee;
+      // no snap between a static straight limb and a reconstructed IK limb.
+      const restD=dir(hip,ank),restBend=knee.clone().sub(hip)
+      restBend.addScaledVector(restD,-restBend.dot(restD))
+      if(restBend.length()<.00001)restBend.copy(front).addScaledVector(restD,-front.dot(restD))
+      const bend=restBend.normalize().applyQuaternion(new Quaternion().setFromUnitVectors(restD,v))
       const kn=hip.clone().addScaledVector(v,a).addScaledVector(bend,h)
       const upperQ=new Quaternion().setFromUnitVectors(dir(hip,knee),dir(hip,kn))
       const lowerQ=new Quaternion().setFromUnitVectors(dir(knee,ank),dir(kn,target))
@@ -67,10 +71,17 @@ export class Gait {
   // Spatial weights for cloth and accessories; the body itself uses its
   // actual MPFB2 weights. Small-scope arm influence, matched leg joints.
   warp(x:number,y:number,z:number,out:Vector3){
+    if(y>=.985)return out.set(x,y,z)
     const left=smooth(-.045,.045,x),leg=1-smooth(.80,.985,y)
-    let xx=x*(1-leg),yy=y*(1-leg),zz=z*(1-leg)
-    const add=(i:number,w:number)=>{if(w<1e-7)return;const a=this.bones[i].elements;xx+=(a[0]*x+a[4]*y+a[8]*z+a[12])*w;yy+=(a[1]*x+a[5]*y+a[9]*z+a[13])*w;zz+=(a[2]*x+a[6]*y+a[10]*z+a[14])*w}
-    for(const [i,w] of [1-left,left].entries()){const base=7+i*3,knee=i?.515:.516,calf=1-smooth(knee-.095,knee+.095,y),foot=1-smooth(.13,.21,y);add(base,leg*w*(1-calf));add(base+1,leg*w*calf*(1-foot));add(base+2,leg*w*calf*foot)}
-    return out.set(xx,yy,zz)
+    out.set(x*(1-leg),y*(1-leg),z*(1-leg))
+    // No temporary vectors or array iteration in the 90 Hz collision loop.
+    const r=leg*(1-left),l=leg*left,foot=1-smooth(.13,.21,y)
+    if(r>1e-8){const c=1-smooth(.421,.611,y);this.addBone(out,7,r*(1-c),x,y,z);this.addBone(out,8,r*c*(1-foot),x,y,z);this.addBone(out,9,r*c*foot,x,y,z)}
+    if(l>1e-8){const c=1-smooth(.420,.610,y);this.addBone(out,10,l*(1-c),x,y,z);this.addBone(out,11,l*c*(1-foot),x,y,z);this.addBone(out,12,l*c*foot,x,y,z)}
+    return out
+  }
+  private addBone(out:Vector3,i:number,w:number,x:number,y:number,z:number){
+    if(w<1e-8)return;const a=this.bones[i].elements
+    out.x+=(a[0]*x+a[4]*y+a[8]*z+a[12])*w;out.y+=(a[1]*x+a[5]*y+a[9]*z+a[13])*w;out.z+=(a[2]*x+a[6]*y+a[10]*z+a[14])*w
   }
 }
