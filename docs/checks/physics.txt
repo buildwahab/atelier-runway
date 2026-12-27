@@ -1,0 +1,132 @@
+intersections silk
+total 0
+
+physics silk
+Bias skirt · eight gores 1364 7876
+initial gravity offset { mm: 69.7, k: 62607 }
+{ u: 0.51, v: 0.65, peak: 183.2, pull: 180, release: 47.4, settled: 5 }
+{
+  u: 0.23,
+  v: 0.82,
+  peak: 124.3,
+  pull: 117,
+  release: 26.9,
+  settled: 0.4
+}
+{
+  u: 0.61,
+  v: 0.39,
+  peak: 214.3,
+  pull: 207,
+  release: 48.1,
+  settled: 0.3
+}
+{
+  u: 0.38,
+  v: 0.28,
+  peak: 122.4,
+  pull: 122,
+  release: 26.1,
+  settled: 0.3
+}
+{
+  u: 0.82,
+  v: 0.76,
+  peak: 110.4,
+  pull: 110,
+  release: 20.5,
+  settled: 0.1
+}
+{ u: 0.51, v: 0.95, peak: 229.3, pull: 216, release: 18.5, settled: 5 }
+CPU ms/30fps update 7.778283684210526 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+One-shoulder corsage 396 1672
+initial gravity offset { mm: 8.6, k: 27435 }
+{ u: 0.48, v: 0.51, peak: 38.6, pull: 37, release: 3.9, settled: 0 }
+{ u: 0.53, v: 0.72, peak: 39.2, pull: 35, release: 5.6, settled: 2.7 }
+{ u: 0.155, v: 0.76, peak: 42, pull: 38, release: 8.5, settled: 5.7 }
+CPU ms/30fps update 2.4260530158730065 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0
+
+intersections wool
+total 0
+
+physics wool
+Sunburst pleats 756 3528
+initial gravity offset { mm: 25.7, k: 54510 }
+{ u: 0.51, v: 0.65, peak: 90.5, pull: 90, release: 20.4, settled: 0 }
+{ u: 0.23, v: 0.82, peak: 59, pull: 57, release: 10.3, settled: 0 }
+{ u: 0.61, v: 0.39, peak: 88.4, pull: 79, release: 19.6, settled: 0 }
+{ u: 0.38, v: 0.28, peak: 31.4, pull: 20, release: 6.3, settled: 0 }
+{ u: 0.82, v: 0.76, peak: 49.3, pull: 49, release: 10.9, settled: 0 }
+{ u: 0.51, v: 0.95, peak: 123.1, pull: 120, release: 30.9, settled: 0 }
+CPU ms/30fps update 5.790282456140351 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Double breasted wool 720 3401
+initial gravity offset { mm: 12, k: 42189 }
+{ u: 0.48, v: 0.51, peak: 18.6, pull: 8, release: 3, settled: 0 }
+{ u: 0.53, v: 0.72, peak: 47.5, pull: 45, release: 6.9, settled: 0 }
+{ u: 0.155, v: 0.76, peak: 21.8, pull: 16, release: 2.9, settled: 0 }
+CPU ms/30fps update 5.021905714285715 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0
+Curved wool sleeve 272 960
+initial gravity offset { mm: 9.8, k: 15420 }
+{ u: 0.48, v: 0.51, peak: 30, pull: 26, release: 2.8, settled: 0 }
+{ u: 0.53, v: 0.72, peak: 26, pull: 26, release: 3.5, settled: 0 }
+{ u: 0.155, v: 0.76, peak: 41.7, pull: 42, release: 7.4, settled: 0 }
+CPU ms/30fps update 1.5210819047619137 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0
+Curved wool sleeve 272 960
+initial gravity offset { mm: 10.1, k: 15450 }
+{ u: 0.48, v: 0.51, peak: 18.4, pull: 17, release: 1.5, settled: 0 }
+{ u: 0.53, v: 0.72, peak: 41, pull: 41, release: 6.7, settled: 0 }
+{ u: 0.155, v: 0.76, peak: 27.3, pull: 27, release: 4.6, settled: 0 }
+CPU ms/30fps update 1.4520136507936499 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0
+
+intersections denim
+total 0
+
+physics denim
+Right kick flare 550 2904
+initial gravity offset { mm: 33, k: 26865 }
+{ u: 0.51, v: 0.65, peak: 60.6, pull: 59, release: 16.6, settled: 0 }
+{ u: 0.23, v: 0.82, peak: 38.2, pull: 38, release: 11.7, settled: 0 }
+{ u: 0.61, v: 0.39, peak: 64.3, pull: 63, release: 16, settled: 0 }
+{ u: 0.38, v: 0.28, peak: 23.9, pull: 24, release: 5.3, settled: 0 }
+{ u: 0.82, v: 0.76, peak: 30.6, pull: 31, release: 10.2, settled: 0 }
+{ u: 0.51, v: 0.95, peak: 60.2, pull: 58, release: 14.8, settled: 0 }
+CPU ms/30fps update 12.2704149122807 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Left kick flare 550 2904
+initial gravity offset { mm: 34.7, k: 26862 }
+{ u: 0.51, v: 0.65, peak: 47.1, pull: 47, release: 12.8, settled: 0 }
+{ u: 0.23, v: 0.82, peak: 49.8, pull: 50, release: 14.3, settled: 0 }
+{ u: 0.61, v: 0.39, peak: 54, pull: 54, release: 17.1, settled: 0 }
+{ u: 0.38, v: 0.28, peak: 31, pull: 31, release: 8.6, settled: 0 }
+{ u: 0.82, v: 0.76, peak: 33.3, pull: 33, release: 10.1, settled: 0 }
+{ u: 0.51, v: 0.95, peak: 77.3, pull: 72, release: 22.4, settled: 0 }
+CPU ms/30fps update 9.325767543859651 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Denim bustier 432 2078
+initial gravity offset { mm: 6.1, k: 13968 }
+{ u: 0.48, v: 0.51, peak: 18.1, pull: 18, release: 1.9, settled: 0.1 }
+{ u: 0.53, v: 0.72, peak: 23.5, pull: 22, release: 3.5, settled: 0 }
+{ u: 0.155, v: 0.76, peak: 25.4, pull: 22, release: 3.3, settled: 0.1 }
+CPU ms/30fps update 6.792168571428568 intersections 0,0,0,0,0,0,0,0,0,0,0,0,0
+
+cut raw
+Reversed front triangles 0
+
+cut
+Reversed front triangles 0
+
+footwear
+Garment and boot intersections 0
+
+picking
+{ count: 672, matched: 535, missed: 137, worst: 0 }
+
+stress
+Bias skirt · eight gores peak 219.7 mm, settled 0.7 mm
+One-shoulder corsage peak 47.9 mm, settled 0.1 mm
+Sunburst pleats peak 124.9 mm, settled 0.2 mm
+Double breasted wool peak 55.7 mm, settled 0 mm
+Curved wool sleeve peak 43 mm, settled 0 mm
+Curved wool sleeve peak 42.7 mm, settled 0 mm
+Right kick flare peak 74.7 mm, settled 0.3 mm
+Left kick flare peak 86.4 mm, settled 0.2 mm
+Denim bustier peak 28.2 mm, settled 0.1 mm
+45 pulls, 144 states, 0 intersections

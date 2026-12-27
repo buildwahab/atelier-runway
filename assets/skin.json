@@ -1,0 +1,14 @@
+{
+  "name": "Toigo light skin female bronze with makeup",
+  "author": "MargaretToigo",
+  "license": "CC0",
+  "listing": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+  "archive": "https://files.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip",
+  "archiveSha256": "7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9",
+  "entry": "skins/toigo_light_skin_female_bronze_with_makeup/young_lightskinned_female_diffuse6.png",
+  "entrySha256": "8e238100ff8c05a12f4b4f612a7296cd2d10d0fbadf9fae84b5ea71f11884495",
+  "master": "assets/skin-exposed.png",
+  "masterSha256": "99aeb36c9ef35ad7b78354f0057ae571b9b878caeff8c5432387c0c902f53922",
+  "prepared": "public/skin.webp",
+  "preparedSha256": "a246aa42ffd8752e8183d461d028f234ad7c6a7a5bebd42240c1e0792eaeb10d"
+}

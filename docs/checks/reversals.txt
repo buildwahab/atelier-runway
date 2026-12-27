@@ -1,0 +1,47 @@
+stress 14736
+Bias skirt · eight gores peak 278.9 mm, settled 0.7 mm
+One-shoulder corsage peak 46.4 mm, settled 0.1 mm
+Sunburst pleats peak 112.3 mm, settled 0.2 mm
+Double breasted wool peak 42.6 mm, settled 0 mm
+Curved wool sleeve peak 42.6 mm, settled 0 mm
+Curved wool sleeve peak 46.5 mm, settled 0 mm
+Right kick flare peak 84.5 mm, settled 0.3 mm
+Left kick flare peak 78 mm, settled 0.2 mm
+Denim bustier peak 29.3 mm, settled 0.1 mm
+45 pulls, 144 states, 0 intersections
+
+stress 252
+Bias skirt · eight gores peak 239.8 mm, settled 0.7 mm
+One-shoulder corsage peak 42.7 mm, settled 0.1 mm
+Sunburst pleats peak 137.4 mm, settled 0.2 mm
+Double breasted wool peak 55.9 mm, settled 0 mm
+Curved wool sleeve peak 43.9 mm, settled 0 mm
+Curved wool sleeve peak 43.6 mm, settled 0 mm
+Right kick flare peak 72.9 mm, settled 0.3 mm
+Left kick flare peak 83.4 mm, settled 0.2 mm
+Denim bustier peak 31.2 mm, settled 0.1 mm
+45 pulls, 144 states, 0 intersections
+
+stress 660
+Bias skirt · eight gores peak 257 mm, settled 0.7 mm
+One-shoulder corsage peak 46.6 mm, settled 0.1 mm
+Sunburst pleats peak 122.9 mm, settled 0.2 mm
+Double breasted wool peak 52.6 mm, settled 0 mm
+Curved wool sleeve peak 49.7 mm, settled 0 mm
+Curved wool sleeve peak 35.2 mm, settled 0 mm
+Right kick flare peak 88 mm, settled 0.3 mm
+Left kick flare peak 75.4 mm, settled 0.2 mm
+Denim bustier peak 27.6 mm, settled 0.1 mm
+45 pulls, 144 states, 0 intersections
+
+stress 28888
+Bias skirt · eight gores peak 255.8 mm, settled 0.7 mm
+One-shoulder corsage peak 46.9 mm, settled 0.1 mm
+Sunburst pleats peak 124.4 mm, settled 0.2 mm
+Double breasted wool peak 16.7 mm, settled 0 mm
+Curved wool sleeve peak 47.7 mm, settled 0 mm
+Curved wool sleeve peak 46 mm, settled 0 mm
+Right kick flare peak 76.8 mm, settled 0.3 mm
+Left kick flare peak 70 mm, settled 0.2 mm
+Denim bustier peak 30.1 mm, settled 0.1 mm
+45 pulls, 144 states, 0 intersections

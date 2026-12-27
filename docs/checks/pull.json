@@ -1,0 +1,34 @@
+{
+  "before": {
+    "pull_mm": 0,
+    "moved": 0,
+    "holding": false,
+    "peak_mm": 0,
+    "frames": 110,
+    "fps": 40
+  },
+  "pull": {
+    "pull_mm": 239.01,
+    "moved": 11612,
+    "holding": true,
+    "peak_mm": 242.6,
+    "frames": 90,
+    "fps": 48
+  },
+  "released": {
+    "pull_mm": 39.27,
+    "moved": 10337,
+    "holding": false,
+    "peak_mm": 74.7,
+    "frames": 25,
+    "fps": 47
+  },
+  "rested": {
+    "pull_mm": 0.01,
+    "moved": 0,
+    "holding": false,
+    "peak_mm": 0,
+    "frames": 160,
+    "fps": 48
+  }
+}

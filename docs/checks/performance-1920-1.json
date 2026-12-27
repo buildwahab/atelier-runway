@@ -1,0 +1,91 @@
+{
+  "device": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "tier": 1,
+  "thermal": "monitored",
+  "pixels": [
+    1920,
+    1080
+  ],
+  "particles": 26000,
+  "cases": {
+    "Silk in steady wind": {
+      "ms": 1466,
+      "fps": 30.01,
+      "frameP95ms": 35.3,
+      "frameMaxMs": 36.1,
+      "updateMeanMs": 11.04,
+      "updateP95ms": 11.4,
+      "drawMeanMs": 0.47,
+      "triangles": 302700,
+      "calls": 28
+    },
+    "Silk gust and turn": {
+      "ms": 2362,
+      "fps": 30.06,
+      "frameP95ms": 35.4,
+      "frameMaxMs": 36.9,
+      "updateMeanMs": 12.71,
+      "updateP95ms": 13.8,
+      "drawMeanMs": 0.5,
+      "triangles": 302700,
+      "calls": 28
+    },
+    "Silk pull and release": {
+      "ms": 1882,
+      "fps": 30.29,
+      "frameP95ms": 35.8,
+      "frameMaxMs": 49,
+      "updateMeanMs": 11.91,
+      "updateP95ms": 13.5,
+      "drawMeanMs": 0.44,
+      "triangles": 302700,
+      "calls": 28
+    },
+    "Silk to wool": {
+      "ms": 3369,
+      "fps": 29.98,
+      "frameP95ms": 35.4,
+      "frameMaxMs": 38.2,
+      "updateMeanMs": 0.2,
+      "updateP95ms": 0.2,
+      "drawMeanMs": 0.99,
+      "triangles": 350554,
+      "calls": 44
+    },
+    "Wool reverse gust": {
+      "ms": 2000,
+      "fps": 30,
+      "frameP95ms": 35.5,
+      "frameMaxMs": 35.9,
+      "updateMeanMs": 8.72,
+      "updateP95ms": 9.7,
+      "drawMeanMs": 0.63,
+      "triangles": 333176,
+      "calls": 69
+    },
+    "Wool to denim": {
+      "ms": 3369,
+      "fps": 29.98,
+      "frameP95ms": 35.4,
+      "frameMaxMs": 40.6,
+      "updateMeanMs": 0.25,
+      "updateP95ms": 0.2,
+      "drawMeanMs": 0.82,
+      "triangles": 360320,
+      "calls": 62
+    },
+    "Denim gust and turn": {
+      "ms": 2403,
+      "fps": 29.96,
+      "frameP95ms": 35.4,
+      "frameMaxMs": 35.8,
+      "updateMeanMs": 10.65,
+      "updateP95ms": 10.9,
+      "drawMeanMs": 0.6,
+      "triangles": 327868,
+      "calls": 74
+    }
+  }
+}

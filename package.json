@@ -1,0 +1,48 @@
+{
+  "name": "atelier-runway",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "node tools/notices.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "model": "node tools/model.mjs && npm run fit",
+    "atlas": "node tools/skin-atlas.mjs",
+    "fit": "node --import tsx tools/fit.ts",
+    "swatches": "node tests/swatches.mjs",
+    "test": "node tools/check-assets.mjs && node tests/checks.mjs",
+    "test:browser": "node tests/smoke.mjs",
+    "test:touch": "node tests/mobile.mjs",
+    "test:motion": "node tests/brush.mjs && node tests/handoff.mjs && node tests/release.mjs",
+    "test:air": "node --import tsx tests/air.ts --full && node --import tsx tests/grips.ts",
+    "test:runway": "node tests/runway.mjs && node tests/study.mjs 1920 1080 study --sizes && node tests/cinema.mjs && node tests/responsive.mjs",
+    "test:guard": "node tests/thermal.mjs && node tests/cooling.mjs",
+    "test:framing": "node tests/framing.mjs && node --import tsx tests/wind-frame.ts",
+    "gallery": "node tests/gallery.mjs",
+    "comparison": "node tests/comparison.mjs && node tools/plate.mjs && node tests/plate.mjs",
+    "record": "node tests/record.mjs && node tests/verify-video.mjs",
+    "verify:video": "node tests/verify-video.mjs",
+    "package:studio": "npm run build && node tools/check-assets.mjs && node tools/package.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "6.0.0",
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "playwright-core": "1.65.2",
+    "sharp": "0.35.6",
+    "three-mesh-bvh": "0.10.1",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

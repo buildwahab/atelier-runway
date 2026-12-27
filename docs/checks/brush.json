@@ -1,0 +1,40 @@
+{
+  "initial": {
+    "maxMm": 0,
+    "over5mm": 0,
+    "held": false
+  },
+  "brushed": {
+    "maxMm": 8.55,
+    "over5mm": 571,
+    "held": false
+  },
+  "rested": {
+    "maxMm": 0.7,
+    "over5mm": 0,
+    "held": false
+  },
+  "pulled": {
+    "maxMm": 212.15,
+    "over5mm": 15766,
+    "held": true
+  },
+  "transition": {
+    "from": {
+      "maxMm": 212.07,
+      "over5mm": 27683
+    },
+    "to": {
+      "maxMm": 0,
+      "over5mm": 0
+    },
+    "visible": true,
+    "renderedInstances": 26000,
+    "sampledPositions": 42000
+  },
+  "after": {
+    "maxMm": 0,
+    "over5mm": 0,
+    "held": false
+  }
+}

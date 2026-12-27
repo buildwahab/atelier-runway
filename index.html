@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e1ddd6">
+  <meta name="description" content="A collection in motion. Explore three original silhouettes in real time, from the sweep of a silk hem to the grain of a double-stitched seam.">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/src/atelier.css">
+  <link rel="stylesheet" href="/src/runway.css">
+  <title>ATELIER II — In the air</title>
+</head>
+<body>
+  <canvas id="studio" tabindex="0" aria-label="Three-dimensional fashion studio. Drag outside the clothes to orbit or drag on loose fabric to lift it. Press G for the studio guide."></canvas>
+  <div id="pointer" aria-hidden="true"><i></i></div>
+  <div id="cooling" hidden role="status"><div class="wordmark">Atelier</div><p>Cooling the studio</p><span>Rendering will resume when the graphics hardware has cooled.</span></div>
+  <div id="loading" role="status">
+    <div class="wordmark">Atelier</div>
+    <div class="thread"></div>
+    <span>Preparing the studio</span>
+    <button id="retry" hidden>Reload</button>
+  </div>
+  <noscript>Enable JavaScript to open the interactive studio.</noscript>
+  <main id="interface" inert>
+    <header>
+      <h1 class="wordmark">Atelier</h1>
+      <div id="rooms" role="group" aria-label="Room">
+        <button id="runway-tab" aria-pressed="true">Runway</button>
+        <button id="studio-tab" aria-pressed="false">Studio</button>
+      </div>
+      <nav aria-label="Studio">
+        <button id="watch" aria-label="Play runway film"><i data-glyph="play"></i><span>Play film</span></button>
+        <button id="guide" aria-label="Studio guide" aria-haspopup="dialog"><i data-glyph="info"></i><span>Studio guide</span></button>
+        <b class="divider"></b>
+        <button id="preferences" class="icon" aria-label="Studio settings" data-tip="Settings" aria-haspopup="dialog"><i data-glyph="sliders"></i></button>
+        <button id="expand" class="icon" aria-label="Enter fullscreen" data-tip="Fullscreen"><i data-glyph="expand"></i></button>
+      </nav>
+    </header>
+    <section id="caption" aria-label="Current look">
+      <div class="count eyebrow"><span>Look <span id="sequence">01</span></span><i></i><span>03</span></div>
+      <div class="heading" aria-live="polite" aria-atomic="true">
+        <h2 id="name">Sillage</h2>
+        <p id="cut">Draped silk gown</p>
+      </div>
+      <button id="notes" aria-label="Garment notes" aria-haspopup="dialog"><span>Garment notes</span><i data-glyph="plus"></i></button>
+    </section>
+    <button id="air-menu" aria-controls="air" aria-expanded="false" aria-label="Wind and turns"><i data-glyph="breeze"></i><span>Wind</span></button>
+    <section id="air" aria-label="Wind and turns">
+      <div class="air-top">
+        <label for="force">Wind</label>
+        <button id="reverse" aria-label="Reverse wind direction" data-tip="Reverse wind">
+          <i id="heading" data-glyph="arrow"></i>
+        </button>
+        <output id="airspeed" for="force" aria-live="off">0.0 m/s</output>
+        <button id="air-close" aria-label="Close controls"><i data-glyph="close"></i></button>
+      </div>
+      <input id="force" type="range" min="0" max="5" value="0" step=".1" aria-label="Steady wind, metres per second">
+      <div class="cues">
+        <button id="gust" aria-label="Send a gust" aria-keyshortcuts="Space">
+          <i data-glyph="breeze"></i><span>Send gust</span>
+        </button>
+        <div class="turns" role="group" aria-label="Model turn">
+          <button data-turn="-1" aria-label="Turn left"><i data-glyph="left"></i></button>
+          <button data-turn="0" aria-label="Turn model">Turn</button>
+          <button data-turn="1" aria-label="Turn right"><i data-glyph="right"></i></button>
+        </div>
+      </div>
+      <button class="air-compare" aria-label="Compare fabrics in the wind"><i data-glyph="compare"></i>Compare fabrics</button>
+    </section>
+    <nav id="rail" aria-label="Select a look">
+      <button aria-label="Look 01, Sillage, draped silk gown" aria-pressed="true" aria-keyshortcuts="1"><span>01</span><i><img alt="" src="/charmeuse.webp" width="320" height="360"></i></button>
+      <button aria-label="Look 02, Contour, tailored wool suit" aria-pressed="false" aria-keyshortcuts="2"><span>02</span><i><img alt="" src="/herringbone.webp" width="320" height="360"></i></button>
+      <button aria-label="Look 03, Rivet, sculpted denim" aria-pressed="false" aria-keyshortcuts="3"><span>03</span><i><img alt="" src="/indigo.webp" width="320" height="360"></i></button>
+    </nav>
+    <footer>
+      <button class="air-compare" aria-label="Compare fabrics in the wind"><i data-glyph="compare"></i>Compare fabrics</button>
+      <div id="gestures" aria-hidden="true">
+        <span><i data-glyph="orbit"></i>Drag to rotate</span>
+        <span><i data-glyph="wheel"></i>Scroll to zoom</span>
+        <span><i data-glyph="hand"></i>Pull fabric</span>
+      </div>
+      <nav aria-label="Camera views" id="cameras">
+        <button data-view="full" aria-pressed="true">Full look</button>
+        <button data-view="hem" aria-pressed="false">Drape</button>
+        <button data-view="detail" aria-pressed="false">Detail</button>
+        <button data-view="portrait" aria-pressed="false">Portrait</button>
+        <b class="divider"></b>
+        <button class="icon" id="photo" aria-label="Save studio image" data-tip="Save image"><i data-glyph="camera"></i></button>
+      </nav>
+    </footer>
+    <p id="pull-help">Pull the hem and release</p>
+    <div id="arrival" role="status"></div>
+  </main>
+  <section id="film" hidden aria-label="Runway film">
+    <div class="film-top"><div class="wordmark">Atelier</div><button id="stop-film">Exit film <i data-glyph="close"></i></button></div>
+    <div class="film-title"><span class="eyebrow" id="film-look"></span><h2 id="film-name"></h2></div>
+    <div class="film-foot"><button id="pause-film" aria-label="Pause film"><i data-glyph="pause"></i></button><div class="progress"><b></b></div>
+      <span id="film-speed"></span>
+    </div>
+  </section>
+  <section id="gust-study" role="dialog" aria-modal="true" aria-label="Live wind study" hidden>
+    <div class="study-head"><span class="eyebrow">Material study &nbsp; / &nbsp; 02</span><button id="end-study">Return <i data-glyph="close"></i></button></div>
+    <div class="study-title">
+      <h2>One gust, three hems</h2>
+      <p>6 m/s gust &nbsp; · &nbsp; 2.4 s <i data-glyph="arrow"></i><strong id="measured-speed">0.0 m/s</strong></p>
+    </div>
+    <div id="triptych"></div>
+    <div class="study-bottom">
+      <button id="again"><i data-glyph="breeze"></i>Replay gust</button>
+      <div id="playhead"><input id="time" type="range" min="0" max="120" step="1" value="0" aria-label="Scrub measured frames" disabled><output id="instant" for="time" aria-live="off">0.00 s</output></div>
+      <button id="at-peak">Silk peak <i data-glyph="arrow"></i></button>
+    </div>
+    <p id="legend">Travel measures the largest 3D displacement along each hem. All three share the same scale. Cut and weight both affect the result.</p>
+  </section>
+  <dialog id="drawer" aria-labelledby="subject">
+    <div class="sheet">
+      <div class="bar">
+        <span class="eyebrow" id="category"></span>
+        <button class="icon" id="close" aria-label="Close"><i data-glyph="close"></i></button>
+      </div>
+      <h2 id="subject"></h2>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <dialog id="study" aria-label="Fabric comparison">
+    <div class="study-bar">
+      <span class="eyebrow">Material study &nbsp; / &nbsp; 01</span>
+      <button id="return-notes" autofocus>Garment notes<i data-glyph="close"></i></button>
+    </div>
+    <iframe title="One gesture, three hems"></iframe>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "readyMs": {
+    "atelier-start": 62,
+    "atelier-assets": 543,
+    "atelier-model": 924,
+    "atelier-cuts": 1437,
+    "atelier-shaders": 1762,
+    "atelier-ready": 2363
+  },
+  "thermal": "monitored",
+  "peakMm": [
+    237,
+    52,
+    26
+  ],
+  "still": [
+    "png",
+    1392,
+    864
+  ],
+  "fullscreen": true,
+  "requests": [
+    "/",
+    "/assets/air-worker-LY-rGllk.js",
+    "/assets/bodoni-moda-latin-standard-normal-8dzZ0hQz.woff2",
+    "/assets/dm-sans-latin-standard-normal-C7xC6eAL.woff2",
+    "/assets/index-BK6tK-pn.css",
+    "/assets/index-CPAe4qqJ.js",
+    "/assets/motion-DS6aWHvI.html",
+    "/assets/three-7g9gLzWC.js",
+    "/charmeuse.webp",
+    "/cooling.json",
+    "/fit.bin",
+    "/herringbone.webp",
+    "/indigo.webp",
+    "/maelle.bin",
+    "/mark.svg",
+    "/skin.webp"
+  ],
+  "errors": [],
+  "verified": [
+    "No external requests",
+    "Offline runtime folder",
+    "Guide and notes",
+    "Lazy-loaded material study",
+    "Camera and shortcuts",
+    "Selection queue and cancellation",
+    "Reduced motion during transition",
+    "No automatic cinema or fan under reduced motion",
+    "PNG content",
+    "Preference persistence",
+    "Runway and studio switch",
+    "Default 30 fps",
+    "Film controls",
+    "Same-gust peaks, replay and return"
+  ],
+  "highestC": 66.7
+}

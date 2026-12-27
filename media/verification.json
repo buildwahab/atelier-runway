@@ -1,0 +1,99 @@
+{
+  "sha256": "7d8f092c9a7f3c377d1aace164dc1a7f4711a0f77bbf89900310b4605e8c90e7",
+  "decodedFrames": 1326,
+  "measurement": "Mean absolute RGB change in the central crop of a 160 by 90 decode or inside each of the three apertures for the gust and scrub",
+  "longestNearStaticRunFrames": 1,
+  "longestStudyHoldFrames": 20,
+  "events": {
+    "Silk pick": {
+      "pickToHold": 15.858,
+      "pickToRest": 2.156
+    },
+    "Wool transformation": {
+      "startToCloud": 28.677,
+      "cloudToFinish": 15.923,
+      "startToFinish": 29.951
+    },
+    "Wool pick": {
+      "pickToHold": 4.967,
+      "pickToRest": 0.742
+    },
+    "Denim transformation": {
+      "startToCloud": 16.402,
+      "cloudToFinish": 14.985,
+      "startToFinish": 18.161
+    },
+    "Opening assembly": {
+      "change": 36.275
+    },
+    "Silk runway film": {
+      "change": 92.551
+    },
+    "Denim turn": {
+      "change": 8.846
+    },
+    "portrait camera": {
+      "change": 48.647
+    },
+    "Same gust": {
+      "lift": [
+        32.888,
+        6.526,
+        5.813
+      ],
+      "review": [
+        31.203,
+        6.504,
+        6.182
+      ]
+    },
+    "Silk release": {
+      "changes": [
+        1.928,
+        4.34,
+        0.086,
+        6.064,
+        4.968,
+        8.533,
+        10.154,
+        4.146,
+        2.232,
+        3.631,
+        2.827,
+        3.101,
+        3.477,
+        3.727,
+        3.698,
+        3.174,
+        2.367,
+        1.563
+      ],
+      "gaps": [],
+      "maxIntervalMs": 48.63
+    },
+    "Wool release": {
+      "changes": [
+        2.153,
+        3.789,
+        4.748,
+        4.601,
+        3.204,
+        1.568,
+        1.138,
+        1.741,
+        1.946,
+        1.764,
+        1.391,
+        0.856,
+        0.358,
+        0.429,
+        0.634,
+        0.751,
+        0.639,
+        0.506
+      ],
+      "gaps": [],
+      "maxIntervalMs": 35.43
+    }
+  }
+}

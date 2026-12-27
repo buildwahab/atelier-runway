@@ -1,0 +1,226 @@
+{
+  "base": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/30c159e4632ce72a6c0c6ec9650987cf432608cc/",
+  "license": "CC0-1.0 (assets)",
+  "files": [
+    {
+      "file": "assets/mpfb/3dobjs/base.obj.gz",
+      "path": "src/mpfb/data/3dobjs/base.obj",
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+    },
+    {
+      "file": "assets/mpfb/mesh_metadata/basemesh_vertex_groups.json.gz",
+      "path": "src/mpfb/data/mesh_metadata/basemesh_vertex_groups.json",
+      "sha256": "8cb1417bc55ae5ec8aa99f90734e81ed5fbb556511ff6a2c00e0534b70911444"
+    },
+    {
+      "file": "assets/mpfb/rigs/standard/weights.game_engine.json.gz",
+      "path": "src/mpfb/data/rigs/standard/weights.game_engine.json",
+      "sha256": "9f4a773e74ce5ba08415b4f30070338e9f75bae5971b5075b10cd6b9caa58473"
+    },
+    {
+      "file": "assets/mpfb/targets/breast/female-young-averagemuscle-averageweight-averagecup-maxfirmness.target.gz",
+      "path": "src/mpfb/data/targets/breast/female-young-averagemuscle-averageweight-averagecup-maxfirmness.target.gz",
+      "sha256": "191df6919b8a270c68a0bbae1bb458d928de830bbdffa3e8be8ba2b905c90d05"
+    },
+    {
+      "file": "assets/mpfb/targets/breast/female-young-averagemuscle-averageweight-mincup-averagefirmness.target.gz",
+      "path": "src/mpfb/data/targets/breast/female-young-averagemuscle-averageweight-mincup-averagefirmness.target.gz",
+      "sha256": "d891d82f4514e72f7d5691d8c83b934a195006ecd7b37954158b7b5fd9fb0804"
+    },
+    {
+      "file": "assets/mpfb/targets/cheek/l-cheek-bones-incr.target.gz",
+      "path": "src/mpfb/data/targets/cheek/l-cheek-bones-incr.target.gz",
+      "sha256": "ea5aa60abcc2926e61cdabf5d40701c2b23b3f8027f949cea0b80bcbc55df301"
+    },
+    {
+      "file": "assets/mpfb/targets/cheek/l-cheek-volume-decr.target.gz",
+      "path": "src/mpfb/data/targets/cheek/l-cheek-volume-decr.target.gz",
+      "sha256": "202ff036e39abea154e0896ad34641184c5e8b77610dca9e1e8e4ce4a5db1bc4"
+    },
+    {
+      "file": "assets/mpfb/targets/cheek/r-cheek-bones-incr.target.gz",
+      "path": "src/mpfb/data/targets/cheek/r-cheek-bones-incr.target.gz",
+      "sha256": "c608528b9e5e1c670179cfb502dab3d9478a77bb942f7c8186cd072a7369e9b9"
+    },
+    {
+      "file": "assets/mpfb/targets/cheek/r-cheek-volume-decr.target.gz",
+      "path": "src/mpfb/data/targets/cheek/r-cheek-volume-decr.target.gz",
+      "sha256": "ea12455c7a85e7b3b5e6e4882b4b68823a00bcaef4ea048cc49be452a139c1bc"
+    },
+    {
+      "file": "assets/mpfb/targets/chin/chin-prominent-incr.target.gz",
+      "path": "src/mpfb/data/targets/chin/chin-prominent-incr.target.gz",
+      "sha256": "e0d5ec5e213b88719def0f43ddaa7107796fc02f7447e2b2f140d9fe513a6ac8"
+    },
+    {
+      "file": "assets/mpfb/targets/chin/chin-width-decr.target.gz",
+      "path": "src/mpfb/data/targets/chin/chin-width-decr.target.gz",
+      "sha256": "6c3aaca074630e89951184130a4a158b6f62c9d0cf57cf8eb828c445ff40c21a"
+    },
+    {
+      "file": "assets/mpfb/targets/expression/units/african/eye-left-closure.target.gz",
+      "path": "src/mpfb/data/targets/expression/units/african/eye-left-closure.target.gz",
+      "sha256": "2d358745e955ead9d73f85ed224568a8d347f3f3b897c26cbd412faf2bfa9f3a"
+    },
+    {
+      "file": "assets/mpfb/targets/expression/units/african/eye-right-closure.target.gz",
+      "path": "src/mpfb/data/targets/expression/units/african/eye-right-closure.target.gz",
+      "sha256": "c1b0c3609d9fb59a97dabe8ace10622da58969f4566125b38f47285afef320d5"
+    },
+    {
+      "file": "assets/mpfb/targets/expression/units/asian/eye-left-closure.target.gz",
+      "path": "src/mpfb/data/targets/expression/units/asian/eye-left-closure.target.gz",
+      "sha256": "0d52fee2d66b933ece83f3c7aa48e85bfe85e8adbed0931dbd37025866a1a67d"
+    },
+    {
+      "file": "assets/mpfb/targets/expression/units/asian/eye-right-closure.target.gz",
+      "path": "src/mpfb/data/targets/expression/units/asian/eye-right-closure.target.gz",
+      "sha256": "0c99a5f559a1d67f630a329b9724fe3742a2c35709b8baa8a6d37903f35b9b77"
+    },
+    {
+      "file": "assets/mpfb/targets/expression/units/caucasian/eye-left-closure.target.gz",
+      "path": "src/mpfb/data/targets/expression/units/caucasian/eye-left-closure.target.gz",
+      "sha256": "ff0d21ceb6da55fe51e03b48a7562a650924fea9bef0c686fcd7aa44d16422ed"
+    },
+    {
+      "file": "assets/mpfb/targets/expression/units/caucasian/eye-right-closure.target.gz",
+      "path": "src/mpfb/data/targets/expression/units/caucasian/eye-right-closure.target.gz",
+      "sha256": "2b7be6bc65845d77e5f83b7bf852090854747e448644997795fa59b6cf76122d"
+    },
+    {
+      "file": "assets/mpfb/targets/eyebrows/eyebrows-angle-up.target.gz",
+      "path": "src/mpfb/data/targets/eyebrows/eyebrows-angle-up.target.gz",
+      "sha256": "87bcf04d2bc5aad60d5a403c00eda5ec567141fc38fe6a19f8c65994ba7633b5"
+    },
+    {
+      "file": "assets/mpfb/targets/eyes/l-eye-corner2-up.target.gz",
+      "path": "src/mpfb/data/targets/eyes/l-eye-corner2-up.target.gz",
+      "sha256": "6ea4c8f018c1a54822d10f3abf68e112365541dce1d0e81ef7db01b189c28b29"
+    },
+    {
+      "file": "assets/mpfb/targets/eyes/l-eye-scale-incr.target.gz",
+      "path": "src/mpfb/data/targets/eyes/l-eye-scale-incr.target.gz",
+      "sha256": "2d2d2d088931ce206eb6dad91e26318f045c7e4e6b6580acc812750b0f18f4bc"
+    },
+    {
+      "file": "assets/mpfb/targets/eyes/r-eye-corner2-up.target.gz",
+      "path": "src/mpfb/data/targets/eyes/r-eye-corner2-up.target.gz",
+      "sha256": "a295f78da108875885ace05e059e5949cd67aeb4cfca7524950ed2b6e77d1682"
+    },
+    {
+      "file": "assets/mpfb/targets/eyes/r-eye-scale-incr.target.gz",
+      "path": "src/mpfb/data/targets/eyes/r-eye-scale-incr.target.gz",
+      "sha256": "af556b9a6f930ce74f86d64f32b2f801bb5f4bb91f49c3ed37225b7d0413c5af"
+    },
+    {
+      "file": "assets/mpfb/targets/head/head-diamond.target.gz",
+      "path": "src/mpfb/data/targets/head/head-diamond.target.gz",
+      "sha256": "758e9bfce5b08be49725ddb16cad426db4475d30619ca5c41a7f18a87c808a61"
+    },
+    {
+      "file": "assets/mpfb/targets/head/head-oval.target.gz",
+      "path": "src/mpfb/data/targets/head/head-oval.target.gz",
+      "sha256": "057eea7c5535c325493b9107228052b03c78fac1bcb24905313fae6351179cb8"
+    },
+    {
+      "file": "assets/mpfb/targets/macrodetails/african-female-young.target.gz",
+      "path": "src/mpfb/data/targets/macrodetails/african-female-young.target.gz",
+      "sha256": "1147ae55ecb0f66bade3f45176b3af187e265878322db172ad1090e9f3108e84"
+    },
+    {
+      "file": "assets/mpfb/targets/macrodetails/asian-female-young.target.gz",
+      "path": "src/mpfb/data/targets/macrodetails/asian-female-young.target.gz",
+      "sha256": "ee17da733288434e5b6fa120497f1fa6e72bf7faad5d694b0431d7275139170d"
+    },
+    {
+      "file": "assets/mpfb/targets/macrodetails/caucasian-female-young.target.gz",
+      "path": "src/mpfb/data/targets/macrodetails/caucasian-female-young.target.gz",
+      "sha256": "e9d6212373ac5f1e2c596fa145e363385f4d169c3c6c88ede3bab93b681af041"
+    },
+    {
+      "file": "assets/mpfb/targets/macrodetails/height/female-young-averagemuscle-averageweight-maxheight.target.gz",
+      "path": "src/mpfb/data/targets/macrodetails/height/female-young-averagemuscle-averageweight-maxheight.target.gz",
+      "sha256": "fd692c1dc10a8b1d791436bb034e1f1cfcb18bee722e9f5df07656553dec4116"
+    },
+    {
+      "file": "assets/mpfb/targets/macrodetails/proportions/female-young-averagemuscle-averageweight-idealproportions.target.gz",
+      "path": "src/mpfb/data/targets/macrodetails/proportions/female-young-averagemuscle-averageweight-idealproportions.target.gz",
+      "sha256": "e23ce571fde4469264a520c5631f19b8a75f20a2bb0a56d315ca7fbeb683d19f"
+    },
+    {
+      "file": "assets/mpfb/targets/macrodetails/universal-female-young-averagemuscle-minweight.target.gz",
+      "path": "src/mpfb/data/targets/macrodetails/universal-female-young-averagemuscle-minweight.target.gz",
+      "sha256": "5c65527e5d6e83b98ffa3da5bd61372eff70f89e95585bdacd0e3f70e48062aa"
+    },
+    {
+      "file": "assets/mpfb/targets/macrodetails/universal-female-young-maxmuscle-averageweight.target.gz",
+      "path": "src/mpfb/data/targets/macrodetails/universal-female-young-maxmuscle-averageweight.target.gz",
+      "sha256": "b1b77fc23f47ebe4a47b14651aadcedf44b2d9c2a1323fbda396952b98632627"
+    },
+    {
+      "file": "assets/mpfb/targets/mouth/mouth-angles-up.target.gz",
+      "path": "src/mpfb/data/targets/mouth/mouth-angles-up.target.gz",
+      "sha256": "81fb84776356e4f1f1f99bd6f7d16707f385568ed585df4d1826de8ff76e778f"
+    },
+    {
+      "file": "assets/mpfb/targets/mouth/mouth-cupidsbow-incr.target.gz",
+      "path": "src/mpfb/data/targets/mouth/mouth-cupidsbow-incr.target.gz",
+      "sha256": "b8d7bfcdb811d56ab47d5a0c87c5de083695670a59126bb3e792cb8a0d760813"
+    },
+    {
+      "file": "assets/mpfb/targets/mouth/mouth-lowerlip-volume-incr.target.gz",
+      "path": "src/mpfb/data/targets/mouth/mouth-lowerlip-volume-incr.target.gz",
+      "sha256": "6eefdf010318ac86aa59aeefffdf1f7e566f280a04e9843003b0543b4dc99179"
+    },
+    {
+      "file": "assets/mpfb/targets/mouth/mouth-scale-horiz-incr.target.gz",
+      "path": "src/mpfb/data/targets/mouth/mouth-scale-horiz-incr.target.gz",
+      "sha256": "3bd6ff8195f77f0bcb586f3efec0eea1ae615eecba516e4d121025e40ed0ead2"
+    },
+    {
+      "file": "assets/mpfb/targets/mouth/mouth-upperlip-volume-incr.target.gz",
+      "path": "src/mpfb/data/targets/mouth/mouth-upperlip-volume-incr.target.gz",
+      "sha256": "e11c109910b3941d5b6c809f6a1c28c12bf08f67f5c126d109002c1aacd43ef6"
+    },
+    {
+      "file": "assets/mpfb/targets/neck/neck-scale-vert-incr.target.gz",
+      "path": "src/mpfb/data/targets/neck/neck-scale-vert-incr.target.gz",
+      "sha256": "b455098e117b0e0266758a8b3c79a7a21556da8e0efd7ee9e7c92330a82ac88e"
+    },
+    {
+      "file": "assets/mpfb/targets/nose/nose-base-up.target.gz",
+      "path": "src/mpfb/data/targets/nose/nose-base-up.target.gz",
+      "sha256": "b2ad49cc3a6793372fb0f4faa8dedb6fb2f536962432e96b7f0b4d1c15652a85"
+    },
+    {
+      "file": "assets/mpfb/targets/nose/nose-point-up.target.gz",
+      "path": "src/mpfb/data/targets/nose/nose-point-up.target.gz",
+      "sha256": "9ae8812270208a7c4da68bbe1e480430d1d674efcb8394e83b5c4d937fb3287d"
+    },
+    {
+      "file": "assets/mpfb/targets/nose/nose-scale-horiz-decr.target.gz",
+      "path": "src/mpfb/data/targets/nose/nose-scale-horiz-decr.target.gz",
+      "sha256": "95d8dc4a3589bbb6105191abc6e3cae47c3c424ce189b5f0a611dc098806060d"
+    },
+    {
+      "file": "assets/mpfb/targets/nose/nose-width2-decr.target.gz",
+      "path": "src/mpfb/data/targets/nose/nose-width2-decr.target.gz",
+      "sha256": "31a68afb926715ed352b870168c88932c281cf85523dffd2492f6e213738d2cd"
+    },
+    {
+      "file": "assets/mpfb/targets/torso/measure-waist-circ-decr.target.gz",
+      "path": "src/mpfb/data/targets/torso/measure-waist-circ-decr.target.gz",
+      "sha256": "be10c1d44a229f1faf302f7d51f45a0146e70a1912d3f9022c0ce5a3761ebb88"
+    },
+    {
+      "file": "licenses/MPFB-CC0.md",
+      "path": "LICENSE.ASSETS.md",
+      "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c"
+    },
+    {
+      "file": "licenses/MPFB.md",
+      "path": "LICENSE.md",
+      "sha256": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d"
+    }
+  ]
+}

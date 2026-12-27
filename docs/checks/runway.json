@@ -1,0 +1,47 @@
+{
+  "device": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "thermal": "monitored",
+  "right": {
+    "heading": 0,
+    "speed": 4.954674950077115,
+    "yaw": 0,
+    "shift": 101.58074883261064,
+    "dx": 89.07995350846949,
+    "ticks": 312
+  },
+  "left": {
+    "heading": 3.141592653589793,
+    "speed": 5,
+    "yaw": 0,
+    "shift": 122.17477153097734,
+    "dx": -89.28744602179414,
+    "ticks": 435
+  },
+  "turned": {
+    "heading": 6.283185307179586,
+    "speed": 0,
+    "yaw": -0.6981317007977318,
+    "shift": 3.4038119203477697,
+    "dx": -1.7076388707769534,
+    "ticks": 696
+  },
+  "pull": {
+    "held": true,
+    "mm": 226.496,
+    "over5mm": 9964
+  },
+  "released": {
+    "held": false,
+    "mm": 0.317,
+    "over5mm": 0
+  },
+  "final": {
+    "heading": 6.283185307179586,
+    "speed": 0,
+    "yaw": 0,
+    "shift": 0.014377058945543362,
+    "dx": -0.0022091339547734927,
+    "ticks": 1590
+  },
+  "errors": []
+}

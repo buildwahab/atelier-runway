@@ -1,0 +1,215 @@
+{
+  "states": [
+    {
+      "width": 320,
+      "height": 568,
+      "state": "full",
+      "buttons": 14,
+      "bad": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "state": "menu",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "state": "hem",
+      "buttons": 11,
+      "bad": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "state": "full",
+      "buttons": 14,
+      "bad": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "state": "menu",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "state": "hem",
+      "buttons": 11,
+      "bad": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "full",
+      "buttons": 14,
+      "bad": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "menu",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "hem",
+      "buttons": 11,
+      "bad": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "state": "full",
+      "buttons": 15,
+      "bad": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "state": "menu",
+      "buttons": 17,
+      "bad": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "state": "hem",
+      "buttons": 12,
+      "bad": []
+    },
+    {
+      "width": 820,
+      "height": 890,
+      "state": "full",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 820,
+      "height": 890,
+      "state": "menu",
+      "buttons": 23,
+      "bad": []
+    },
+    {
+      "width": 820,
+      "height": 890,
+      "state": "hem",
+      "buttons": 15,
+      "bad": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "full",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "menu",
+      "buttons": 20,
+      "bad": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "state": "hem",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 1133,
+      "height": 744,
+      "state": "full",
+      "buttons": 22,
+      "bad": []
+    },
+    {
+      "width": 1133,
+      "height": 744,
+      "state": "hem",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "state": "full",
+      "buttons": 22,
+      "bad": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "state": "hem",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "state": "full",
+      "buttons": 22,
+      "bad": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "state": "hem",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "state": "full",
+      "buttons": 22,
+      "bad": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "state": "hem",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "full",
+      "buttons": 22,
+      "bad": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "hem",
+      "buttons": 16,
+      "bad": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "state": "full",
+      "buttons": 22,
+      "bad": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "state": "hem",
+      "buttons": 16,
+      "bad": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,69 @@
+{
+  "device": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "tier": 0,
+  "thermal": "monitored",
+  "pixels": [
+    1520,
+    855
+  ],
+  "particles": 13000,
+  "cases": {
+    "Silk in steady wind": {
+      "ms": 1465,
+      "fps": 30.03,
+      "frameP95ms": 35.3,
+      "frameMaxMs": 36.4,
+      "updateMeanMs": 11.15,
+      "updateP95ms": 11.4,
+      "drawMeanMs": 0.5,
+      "triangles": 302700,
+      "calls": 28
+    },
+    "Silk gust and turn": {
+      "ms": 2362,
+      "fps": 30.06,
+      "frameP95ms": 35.3,
+      "frameMaxMs": 35.7,
+      "updateMeanMs": 12.8,
+      "updateP95ms": 13.9,
+      "drawMeanMs": 0.5,
+      "triangles": 302700,
+      "calls": 28
+    },
+    "Silk pull and release": {
+      "ms": 1868,
+      "fps": 29.98,
+      "frameP95ms": 36.5,
+      "frameMaxMs": 68.3,
+      "updateMeanMs": 12.36,
+      "updateP95ms": 13.7,
+      "drawMeanMs": 0.46,
+      "triangles": 302700,
+      "calls": 28
+    },
+    "Silk to wool": {
+      "ms": 3362,
+      "fps": 30.04,
+      "frameP95ms": 35.5,
+      "frameMaxMs": 38.7,
+      "updateMeanMs": 0.19,
+      "updateP95ms": 0.2,
+      "drawMeanMs": 1,
+      "triangles": 324809,
+      "calls": 44
+    },
+    "Wool reverse gust": {
+      "ms": 2001,
+      "fps": 29.99,
+      "frameP95ms": 35.4,
+      "frameMaxMs": 36.1,
+      "updateMeanMs": 8.82,
+      "updateP95ms": 9.8,
+      "drawMeanMs": 0.64,
+      "triangles": 333176,
+      "calls": 69
+    }
+  }
+}
