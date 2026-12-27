@@ -1,4 +1,4 @@
-import {Group} from 'three'
+import {Group,BufferAttribute,Float32BufferAttribute,BufferGeometry} from 'three'
 import {Surface,V,mesh,curve,TAU,smooth,bell} from './geometry'
 import type {Figure} from './body'
 import {material,baseStart,finish,gold} from './materials'
@@ -51,7 +51,12 @@ export function createShoes(actor:Group,figure:Pick<Figure,'landmarks'>) {
     }
     goldLine.grid(55,2,(u,v)=>goldLine.add(last(u,.886+v*.009),u,v))
   }
-  mesh(actor,boot.geometry(),leather(),'Calfskin · upper')
-  mesh(actor,sole.geometry(),leather(),'Set-back heel')
-  mesh(actor,goldLine.geometry(),metal,'Heel cap',false)
+  function rigBoot(g:BufferGeometry,rigid=false){
+    const p=g.getAttribute('position'),ids=new Uint8Array(p.count*4),weights=new Float32Array(p.count*4)
+    for(let i=0;i<p.count;i++){const side=p.getX(i)>0?1:0,foot=9+3*side,calf=foot-1,w=rigid?1:1-smooth(.136,.209,p.getY(i));ids.set([foot,calf,0,0],i*4);weights.set([w,1-w,0,0],i*4)}
+    g.setAttribute('jointIds',new BufferAttribute(ids,4));g.setAttribute('jointWeights',new Float32BufferAttribute(weights,4));return g
+  }
+  mesh(actor,rigBoot(boot.geometry()),leather(),'Calfskin · upper')
+  mesh(actor,rigBoot(sole.geometry(),true),leather(),'Set-back heel')
+  mesh(actor,rigBoot(goldLine.geometry(),true),metal,'Heel cap',false)
 }

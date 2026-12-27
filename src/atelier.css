@@ -324,3 +324,10 @@ body.closeup footer{justify-content:flex-end}
 @media (min-aspect-ratio: 1/1){#rail{gap:clamp(8px,1.7dvh,18px)}#rail i{width:min(var(--swatch),9dvh)}}
 @media (max-aspect-ratio: 1/1){#rail{gap:6px}#rail i{width:min(var(--swatch),7.4vw)}}
 #catwalk{font-weight:650;white-space:nowrap}
+
+/* Mobile header: use a compact icon cue, with a separate label below. */
+@media (max-width:670px) and (orientation:portrait){
+  #catwalk{position:absolute;top:54px;right:0;min-width:72px;padding:9px 11px;border:1px solid #29251e55;border-radius:28px;background:#e9e4d9cc;font-size:12px;line-height:1}
+  body:not(.runway) #catwalk{display:none}
+  header nav{margin-right:-6px}
+}

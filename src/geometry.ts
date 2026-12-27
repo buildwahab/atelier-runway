@@ -28,6 +28,8 @@ export function mesh(parent:Group,geo:BufferGeometry,material:Material,name:stri
   // Keep the foundation's zero look ID and blink weights explicit even
   // when a newly visible material shares attribute locations with hair.
   const count=geo.attributes.position.count
+  if(!geo.hasAttribute('jointIds'))geo.setAttribute('jointIds',new Uint8BufferAttribute(new Uint8Array(count*4),4))
+  if(!geo.hasAttribute('jointWeights'))geo.setAttribute('jointWeights',new Uint8BufferAttribute(new Uint8Array(count*4),4))
   if(!geo.hasAttribute('piece'))geo.setAttribute('piece',new Uint8BufferAttribute(new Uint8Array(count),1))
   if(!geo.hasAttribute('blinkDelta'))geo.setAttribute('blinkDelta',new Uint8BufferAttribute(new Uint8Array(count*3),3))
   if(!geo.hasAttribute('meta')&&!geo.hasAttribute('skinInfo')){

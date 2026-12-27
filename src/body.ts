@@ -4,16 +4,21 @@ import {clamp, mix, V, TAU} from './geometry'
 type Landmarks={upper:number[][],lower:number[][],eyes:number[][],ankles:number[][]}
 export type Sections={limbs:{min:number,data:number[][]}[],min:number,step:number,n:number,rows:number,data:number[][]}
 export async function loadBody(){
-  const [response,map]=await Promise.all([
+  const [response,map,rig]=await Promise.all([
     fetch(import.meta.env.BASE_URL+'maelle.bin'),
-    new TextureLoader().loadAsync(import.meta.env.BASE_URL+'skin.webp')
+    new TextureLoader().loadAsync(import.meta.env.BASE_URL+'skin.webp'),
+    fetch(import.meta.env.BASE_URL+'rig.bin').then(async r=>{if(!r.ok||!r.body)throw Error('Unable to load rig');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()})
   ])
   if(!response.ok||!response.body)throw Error('Unable to load model')
   const packed=await response.blob()
   const bin=await new Response(packed.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   map.colorSpace=SRGBColorSpace
   map.anisotropy=4
-  return {...decodeBody(bin),map}
+  const figure=decodeBody(bin),count=new Uint32Array(rig,0,1)[0]
+  if(count!==figure.geometry.getAttribute('position').count)throw Error('Rig/body mismatch')
+  figure.geometry.setAttribute('jointIds',new BufferAttribute(new Uint8Array(rig,4,count*4),4))
+  figure.geometry.setAttribute('jointWeights',new BufferAttribute(new Uint16Array(rig,4+count*4,count*4),4,true))
+  return {...figure,map}
 }
 export function decodeBody(bin:ArrayBuffer) {
   const [jsonLen,vertices,count,stride]=new Uint32Array(bin,0,4)

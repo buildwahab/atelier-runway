@@ -2,7 +2,7 @@ import {Studio} from './studio'
 import type {Figure} from './body'
 import {Controls} from './controls'
 import {WardrobeSample, Motes} from './particles'
-import {cuts,applyFit} from './collection'
+import {cuts,applyFit,weightSleeves} from './collection'
 import {live} from './materials'
 import {clamp,smooth} from './geometry'
 import type {Look} from './couture'
@@ -34,6 +34,7 @@ export class Wardrobe{
     this.reference={sections:figure.sections,fit}
     this.looks=cuts.map(f=>f(figure.body))
     applyFit(this.looks,fit)
+    weightSleeves(this.looks)
     this.responses=this.looks.map(look=>new Response(look))
     this.samples=this.looks.map((look,index)=>{
       studio.actor.add(look.group)
@@ -83,7 +84,7 @@ export class Wardrobe{
     if(!this.catwalk)return
     this.catwalk=false;this.runway.turn.stopWalk();this.controls.brushActive=true
     for(const c of this.look.cloths)c.restore()
-    this.runway.update(0,[this.look]);live.uTurn.value.copy(this.runway.turn.angles);live.uFeet.value.set(0,0,0,0);live.uWalk.value.set(0,0,0,0)
+    this.runway.update(0,[this.look]);live.uTurn.value.copy(this.runway.turn.angles);live.uFeet.value.set(0,0,0,0);live.uWalk.value.set(0,0,0,0);live.uRig.value.forEach(m=>m.identity())
   }
   select(index:number){
     this.stopWalk()
@@ -135,7 +136,7 @@ export class Wardrobe{
     }else{
       this.runway.update(dt,[this.look])
       live.uTurn.value.copy(this.runway.turn.angles)
-      live.uFeet.value.copy(this.runway.turn.gait.feet);live.uWalk.value.copy(this.runway.turn.gait.body)
+      live.uFeet.value.copy(this.runway.turn.gait.feet);live.uWalk.value.copy(this.runway.turn.gait.body);live.uRig.value.forEach((m,i)=>m.copy(this.runway.turn.gait.bones[i]))
       if(this.catwalk&&!this.runway.turn.gait.active){this.catwalk=false;this.controls.brushActive=true}
       this.responses[this.current].read()
     }

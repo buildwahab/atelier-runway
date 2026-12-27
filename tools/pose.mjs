@@ -71,4 +71,4 @@ export function shift(v,arm=0) {
 }
 for(let i=0;i<bodyCount;i++)shift(p[i].divideScalar(influence[i]),armWeights[i])
 for(let ankle of ankles)shift(ankle)
-export {p,ankles,wrists,armWeights}
+export {p,ankles,wrists,armWeights,pose}

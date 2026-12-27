@@ -1,3 +1,5 @@
+import {BufferAttribute,Float32BufferAttribute} from 'three'
+import {smooth} from './geometry'
 import {createDenim} from './denim'
 import {createSilk} from './silk'
 import {createWool} from './wool'
@@ -16,4 +18,21 @@ export function applyFit(looks:Look[],data:ArrayBuffer) {
     offset+=n
   }
   if(offset>typed.length||(looks.length===cuts.length&&offset!==typed.length))throw Error('Bad fit data')
+}
+
+// Only the fitted jacket sleeves use arm weights. Free skirts continue to
+// use the leg-cage field, never a spatial shoulder/elbow warp.
+export function weightSleeves(looks:Look[]){
+  for(const look of looks)for(const panel of look.panels){
+    if(!panel.object.name.includes('wool sleeve'))continue
+    const side=panel.rest[0]>0?1:0,base=1+3*side,elbow=side?1.184:1.165,wrist=side?.955:.930
+    for(const [obj,rest] of [[panel.object,panel.rest] as const,...panel.seams.map(s=>[s.object,s.rest] as const)]){
+      const n=rest.length/3,indices=new Uint8Array(n*4),weights=new Float32Array(n*4)
+      for(let i=0;i<n;i++){
+        const y=rest[3*i+1],arm=1-smooth(1.41,1.53,y),lower=1-smooth(elbow-.085,elbow+.085,y),hand=1-smooth(wrist-.036,wrist+.036,y)
+        indices.set([0,base,base+1,base+2],4*i);weights.set([1-arm,arm*(1-lower),arm*lower*(1-hand),arm*lower*hand],4*i)
+      }
+      obj.geometry.setAttribute('jointIds',new BufferAttribute(indices,4));obj.geometry.setAttribute('jointWeights',new Float32BufferAttribute(weights,4))
+    }
+  }
 }

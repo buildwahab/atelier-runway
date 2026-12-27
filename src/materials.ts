@@ -10,6 +10,7 @@ export const live={
   uTurn:{value:new Vector4()}, // turntable angle, hip, shoulders, gaze
   uFeet:{value:new Vector4(0,0,0,0)}, // separate heel/foot positions
   uWalk:{value:new Vector4(0,0,0,0)}, // world travel, arm counterbalance, pose, sway
+  uRig:{value:Array.from({length:13},()=>new Matrix4())},
   uSalon:{value:0},
   uBlink:{value:0},
   uGaze:{value:new Vector3()},
@@ -41,6 +42,7 @@ export const poseGLSL=`
 uniform vec3 uMove;
 uniform vec4 uTurn;
 uniform vec4 uFeet,uWalk;
+uniform mat4 uRig[13];
 uniform float uBlink;
 mat2 spin(float a) {float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 vec2 easeSlope(float lo,float hi,float h){
@@ -62,14 +64,17 @@ void turnPose(inout vec3 p,inout vec3 n){
   n.y-=dot(n.xz,a.y*vec2(q.y,-q.x)+side.y*right);
   n=normalize(n);
 }
-vec3 gaitWarp(vec3 p){
-  float q=smoothstep(-.042,.042,p.x);
-  float arm=smoothstep(.128,.238,abs(p.x))*smoothstep(.70,.81,p.y)*(1.-smoothstep(1.19,1.46,p.y));
-  float posed=smoothstep(.12,.205,p.x)*smoothstep(.69,.78,p.y)*(1.-smoothstep(1.38,1.50,p.y))*uWalk.z;
-  float hx=posed*(.091*exp(-pow((p.y-1.13)/.143,2.))-.025*exp(-pow((p.y-.83)/.12,2.)));
-  return vec3(p.x+uWalk.w*smoothstep(.24,1.03,p.y)+hx,p.y+mix(uFeet.z,uFeet.w,q)*(1.-smoothstep(.15,.83,p.y))+.112*posed*(1.-smoothstep(.88,1.35,p.y)),p.z+mix(uFeet.x,uFeet.y,q)*(1.-smoothstep(.14,.91,p.y))+arm*((1.-2.*q)*uWalk.y+uWalk.z*(.055+.125*q)));
+mat4 spatialRig(vec3 p){
+  float left=smoothstep(-.045,.045,p.x),leg=1.-smoothstep(.80,.985,p.y);
+  mat4 m=mat4(1.)*(1.-leg);
+  for(int i=0;i<2;i++){
+    float w=i==0?1.-left:left;int j=7+3*i;
+    float knee=i==0?.516:.515,calf=1.-smoothstep(knee-.095,knee+.095,p.y),foot=1.-smoothstep(.13,.21,p.y);
+    m+=uRig[j]*(leg*w*(1.-calf))+uRig[j+1]*(leg*w*calf*(1.-foot))+uRig[j+2]*(leg*w*calf*foot);
+  }
+  return m;
 }
-void pose(inout vec3 p,inout vec3 n){
+void pose(inout vec3 p,inout vec3 n,vec4 ids,vec4 weights){
   float rib=smoothstep(1.085,1.34,p.y)*(1.-smoothstep(1.36,1.55,p.y));
   float neck=smoothstep(1.499,1.593,p.y);
   float upper=smoothstep(.86,1.55,p.y);
@@ -86,20 +91,20 @@ void pose(inout vec3 p,inout vec3 n){
   p.x+=.0045*upper*uMove.y+.0015*uMove.x*rib*p.x;
   p.y+=.0029*upper*uMove.x;
   if(any(notEqual(uFeet,vec4(0.)))||any(notEqual(uWalk,vec4(0.)))){
-    vec3 w=gaitWarp(p);
-    vec3 a=(gaitWarp(p+vec3(.001,0.,0.))-w)*1000.;
-    vec3 b=(gaitWarp(p+vec3(0.,.001,0.))-w)*1000.;
-    vec3 c=(gaitWarp(p+vec3(0.,0.,.001))-w)*1000.;
-    n=normalize(cross(b,c)*n.x+cross(c,a)*n.y+cross(a,b)*n.z);
-    p=w;
+    float total=dot(weights,vec4(1.));
+    mat4 m=spatialRig(p);
+    if(total>.01){m=(uRig[int(ids.x)]*weights.x+uRig[int(ids.y)]*weights.y+uRig[int(ids.z)]*weights.z+uRig[int(ids.w)]*weights.w)/total;}
+    p=(m*vec4(p,1.)).xyz;n=normalize(mat3(m)*n);
   }
   if(any(notEqual(uTurn,vec4(0.))))turnPose(p,n);
   p.z+=uWalk.x;
 }
+void pose(inout vec3 p,inout vec3 n){pose(p,n,vec4(0.),vec4(0.));}
 `
 
 const vertexShader=poseGLSL+`
 attribute vec3 blinkDelta;
+attribute vec4 jointIds,jointWeights;
 attribute float piece;
 varying float vPiece;
 attribute vec3 meta;
@@ -116,7 +121,7 @@ void main(){
   vRest=(modelMatrix*vec4(position,1.)).xyz;
   vec3 p=(modelMatrix*vec4(position+blinkDelta*uBlink,1.)).xyz;
   vec3 n=normalize(mat3(modelMatrix)*normal);
-  pose(p,n);
+  pose(p,n,jointIds,jointWeights);
   vP=p;vN=n;
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`
@@ -228,13 +233,13 @@ export function material(code:string, options:Options={}) {
     uniforms:{...live,uColor:{value:new Color(options.color??'#ffffff')},...options.uniforms},
     defines:options.human?{HUMAN:1}:{},side:options.oneSide?FrontSide:DoubleSide,
   })
-  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1]})
+  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0]})
   return m
 }
 export function shadowMaterial(){
   const m=new ShaderMaterial({vertexShader,fragmentShader:shadowFragment(),side:DoubleSide,colorWrite:false})
-  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1]})
-  m.uniforms={uMove:live.uMove,uBlink:live.uBlink,uTravel:live.uTravel,uTurn:live.uTurn,uFeet:live.uFeet,uWalk:live.uWalk}
+  Object.assign(m.defaultAttributeValues,{piece:[0],blinkDelta:[0,0,0],meta:[1,0,0],skinInfo:[0,1],jointIds:[0,0,0,0],jointWeights:[0,0,0,0]})
+  m.uniforms={uMove:live.uMove,uBlink:live.uBlink,uTravel:live.uTravel,uTurn:live.uTurn,uFeet:live.uFeet,uWalk:live.uWalk,uRig:live.uRig}
   return m
 }
 export const gold=()=>material(baseStart+`

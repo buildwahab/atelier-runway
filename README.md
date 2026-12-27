@@ -1,4 +1,4 @@
-# ATELIER III · Catwalk
+# ATELIER III · Catwalk — weighted rig
 
 Five original garment patterns on a live digital model. Cue the catwalk, watch alternating foot support and arm counterbalance, then inspect the folds while the simulated wind moves each outfit. Nocturne is an asymmetric teal satin midi; Opaline is a textured champagne evening gown. The original silk, wool and denim looks are retained.
 
@@ -8,10 +8,10 @@ Five original garment patterns on a live digital model. Cue the catwalk, watch a
 
 ## New in III
 
-- Select one of five patterns with the swatches or keys 1–5. **Catwalk** triggers a short articulated entrance and asymmetric hand pose. A shared invertible deformation maps body, garment attachment points, collision proxies, shadows and particles; it is a procedural pose field, not a motion-capture recording or anatomically calibrated skeletal rig.
+- Select one of five patterns with the swatches or keys 1–5. **Catwalk** triggers a short articulated entrance and asymmetric hand pose. The body uses 13 grouped joints with the original CC0 MPFB2 per-vertex weights, hierarchical shoulder/elbow/wrist motion, and two-link ankle IK with planted stance targets. Garment cages use a separate spatial skin map; fitted sleeves share arm joints, cloth remains XPBD. The motion is coded rather than captured.
 - Every skirt/loose garment panel uses the existing world-space XPBD solver. The two new evening patterns have independently settled cages, density, compliance and wind response. The original three-way comparative study is retained unchanged in scope.
 - Lighter warm skin shading, preserved original CC0 human foundation and attribution. No downloaded outfits or generated video assets.
-- The original V2 source is preserved on `atelier-ii`; its original video remains available. V2 capture and validation documentation below refers to that release, not the new catwalk.
+- The original V2 source is preserved on `atelier-ii`; its original video remains available. The original V3 procedural pose is preserved in the previous commit; the weighted rig replaces the rejected elbow-deformation approach. V2 capture and validation documentation below refers to that release, not the new catwalk.
 
 ## Open the collection
 

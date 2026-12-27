@@ -11,6 +11,7 @@ const ease=(t:number)=>t*t*t*(10+t*(-15+t*6))
 export class Turn {
   readonly angles=new Vector4(0,0,0,0)
   readonly gait=new Gait()
+  private temp=new Vector3()
   private start=new Vector4(0,0,0,0)
   private timer=0
   private duration=0
@@ -36,7 +37,7 @@ export class Turn {
   stopWalk(){this.gait.stop();this.to(0,true);this.revision++}
   advance(dt:number){
     const walked=this.gait.advance(dt)
-    if(walked){const pose=this.gait.body.z,arm=this.gait.body.y/.055;this.set(.16*pose,.72*pose+.24*arm,-.58*pose-.24*arm,-.6*pose)}
+    if(walked){const pose=this.gait.body.z,arm=this.gait.body.y/.155;this.set(.27*pose,.72*pose+.32*arm,-.58*pose-.32*arm,-.75*pose)}
     if(!this.moving)return walked
     this.timer=Math.min(this.duration,this.timer+dt)
     const t=this.timer/this.duration,a=this.start,b=this.destination
@@ -72,7 +73,7 @@ export class Turn {
   transform(p:Float32Array,i:number,inverse:boolean,out=p){
     const G=this.gait,walk=!G.neutral
     let x=p[i],y=p[i+1],z=p[i+2]
-    if(walk&&!inverse){const restY=y;z+=G.shift(x,restY);y+=G.lift(x,restY);x+=G.lateral(x,restY)}
+    if(walk&&!inverse){const v=G.warp(x,y,z,this.temp);x=v.x;y=v.y;z=v.z}
     const T=this.table,u=clamp(y*200,0,slices-.0001),a=u|0,t=u-a,j=a*4
     const c=mix(T[j],T[j+4],t),s=mix(T[j+1],T[j+5],t)
     const dx=mix(T[j+2],T[j+6],t),dz=mix(T[j+3],T[j+7],t)
@@ -82,20 +83,9 @@ export class Turn {
       x=tx;z=tz
       if(walk){
         const wy=y
-        if(G.body.z>.0001&&x>.075&&y>.64&&y<1.63){
-          // Invert the articulated arm field with a small Newton solve.
-          // The pose is bounded and each step is capped to avoid a fold.
-          const h=.0005
-          for(let k=0;k<6;k++){
-            const a=G.lateral(x,y),b=G.lift(x,y),ex=x+a-tx,ey=y+b-wy
-            if(Math.abs(ex)+Math.abs(ey)<1e-6)break
-            const xx=1+(G.lateral(x+h,y)-a)/h,xy=(G.lateral(x,y+h)-a)/h
-            const yx=(G.lift(x+h,y)-b)/h,yy=1+(G.lift(x,y+h)-b)/h,det=xx*yy-xy*yx
-            if(Math.abs(det)<.12)break
-            x-=clamp((yy*ex-xy*ey)/det,-.065,.065);y-=clamp((xx*ey-yx*ex)/det,-.065,.065)
-          }
-        }else for(let k=0;k<4;k++){x=tx-G.lateral(x,y);y=wy-G.lift(x,y)}
-        z-=G.shift(x,y)
+        // Bounded fixed-point inverse for nearby, small-angle attachment
+        // transforms. The body uses exact bind weights; this is the cage map.
+        for(let k=0;k<9;k++){const v=G.warp(x,y,z,this.temp),ex=tx-v.x,ey=wy-v.y,ez=tz-v.z;x+=clamp(ex,-.05,.05);y+=clamp(ey,-.05,.05);z+=clamp(ez,-.05,.05);if(Math.abs(ex)+Math.abs(ey)+Math.abs(ez)<2e-6)break}
       }
     }else {const tx=c*x+s*z+dx,tz=-s*x+c*z+dz+G.body.x;x=tx;z=tz}
     out[i]=x;out[i+1]=y;out[i+2]=z
